@@ -1,22 +1,28 @@
-# Benchview · HTTP 服务性能对比
+# Benchview · HTTP server benchmarks
 
-[打开交互图表](https://benchview-54jw.netlify.app/) · [逐轮数据](results/) · [Docker 运行脚本](scripts/docker.sh) · [本机运行脚本](scripts/mac.py)
+**English** · [简体中文](README.zh-CN.md)
 
-同一个 `GET /`，五种运行方式。三个项目都返回 HTTP 200 和 12 字节的 `Hello World!`，不含换行、数据库、鉴权或外部网络请求。这里比较简单 HTTP 路径的吞吐、延迟和服务进程资源消耗。
+[Interactive dashboard](https://benchview-54jw.netlify.app/) · [Results](results/) · [Docker runner](scripts/docker.sh) · [macOS runner](scripts/mac.py)
 
-| 项目 | 请求路径与运行方式 | macOS ARM64 | Docker 10 秒 | Docker 60 秒 |
+Benchview compares throughput, latency, CPU usage, and resident memory across five ways to run three HTTP services. Each handles `GET /` with HTTP 200 and the same 12-byte body, `Hello World!`, with no trailing newline. The endpoint performs no authentication, database queries, or outbound network calls.
+
+## Stacks and versions
+
+The times in the column headers are warm-up durations. Each measured run lasts 30 seconds.
+
+| Project | Request path and runtime | macOS ARM64 · 10 s | Docker · 10 s | Docker · 60 s |
 | --- | --- | --- | --- | --- |
-| [NestJS](nestjs/src) | 12.7.6 + Express 5.3.0，Controller 调用 Service | Node.js 26.12.1 | 同左 | 同左 |
-| [NestJS](nestjs/src) | 同一份编译后的 JS，Bun 独立可执行文件 | 既有 server-aot | Bun 1.5.0 | Bun 1.5.0 |
-| [Spring Boot](springboot/src/main/java/com/example/springbootdemo) | 4.2.1 + MVC + Tomcat 11.0.30，控制器直接返回字符串 | Zulu 25.0.4.1 | Zulu 25.0.4.1 | Zulu 27.0.1.1 |
-| [Spring Boot](springboot/pom.xml) | 同一控制器，GraalVM CE Native Image，Serial GC | 25.0.2 | 未测 | 25.0.2 |
-| [Iris MVC](iris/main.go) | Go 1.26.5 + Iris 12.2.12，框架注入 GreetingService | darwin/arm64 | linux/arm64 | linux/arm64 |
+| [NestJS](nestjs/src) | NestJS 12.7.6 with Express 5.3.0, controller calls a service | Node.js 26.12.1 | Node.js 26.12.1 | Node.js 26.12.1 |
+| [NestJS](nestjs/src) | Same compiled JS, packaged as a standalone Bun executable | Existing `server-aot` | Bun 1.5.0 | Bun 1.5.0 |
+| [Spring Boot](springboot/src/main/java/com/example/springbootdemo) | Spring Boot 4.2.1, Spring MVC, Tomcat 11.0.30, controller returns a string directly | Zulu 25.0.4.1 | Zulu 25.0.4.1 | Zulu 27.0.1.1 |
+| [Spring Boot](springboot/pom.xml) | Same controller, GraalVM CE Native Image with Serial GC | 25.0.2 | Untested | 25.0.2 |
+| [Iris MVC](iris/main.go) | Go 1.26.5 with Iris 12.2.12, framework injects `GreetingService` | darwin/arm64 | linux/arm64 | linux/arm64 |
 
-图表沿用 Bun AOT 名称。Linux 构建使用 Bun Compile + Bytecode，保留运行时 JIT。本机历史数据使用已有可执行文件，未核实其构建参数和内嵌版本。下文提供经验证的重建方式。本机及 Docker 的五组数据来自不同批次，不能把差距完全归因于语言或编译方式。
+The dashboard labels the standalone Bun executable **Bun AOT**. The Linux build uses Bun Compile with bytecode and retains runtime JIT compilation. The original macOS runs used an existing executable whose build flags and embedded Bun version were unverified. The build instructions below provide a tested way to rebuild it.
 
-## 核对已发布数据
+## Verify the published results
 
-只需 Python 3.10+。从仓库根目录运行以下命令，会从 [原始记录](results/raw) 重新计算 42 轮数据，校验汇总 CSV 并生成可离线打开的单文件网页。已提交的 [public/index.html](public/index.html) 可直接打开。
+Python 3.10+ is the only requirement for this step. The verification script recalculates all 42 runs from the [raw measurements](results/raw), checks the summary CSVs, and builds a standalone HTML dashboard. You can also open the checked-in [public/index.html](public/index.html) offline.
 
 ```sh
 git clone https://github.com/13RTK/benchview.git
@@ -25,32 +31,38 @@ python3 scripts/site.py
 python3 -m http.server 8080 --bind 127.0.0.1 --directory public
 ```
 
-访问 http://127.0.0.1:8080/ 。如需自行发布，只上传 public 目录。新的测量输出保存在被 Git 忽略的 .run 目录，不会覆盖历史数据。
+Open <http://127.0.0.1:8080/>. To host the dashboard yourself, publish only the `public/` directory. New benchmark runs write to the Git-ignored `.run/` directory and leave the published measurements intact.
 
-## 测试流程与统计方法
+## Methodology
 
-1. 使用同一台 Apple Silicon Mac，每次启动一个全新进程，不使用 PM2、反向代理或多副本。验证监听进程、状态码及响应体。响应头可能因框架不同而异。
-2. 使用 oha 1.15.0，HTTP/1.1 明文回环，100 并发，连接复用。先预热，再让同一服务进程接受 30 秒正式压测。每个组合执行三轮，预热不进入统计。保留 `-w` 以等待在途请求结束。
-3. 本机单实例不限核，预热 10 秒。Docker Desktop 使用 Debian bookworm-slim ARM64，虚拟机 10 个逻辑 CPU。服务绑定 CPU 1，压测容器与采样程序绑定 CPU 2–9，共享服务的网络和 PID 命名空间。核对所有服务线程允许的 CPU 列表。未单独设置内存上限。绑定虚拟 CPU 不保证独占物理核心。
-4. Node、Bun、JVM 的本机和 Docker 60 秒组按 Node/Bun/Java、Bun/Java/Node、Java/Node/Bun 轮换。Docker 10 秒组按 Node/Bun/Java 重复三轮。Native、Iris 分批追加。复测脚本为单项入口，需要按这个顺序时用下方轮换示例。
-5. 约每 250 ms 采样一次。macOS 用 ps 的进程 CPU 累计时间及 RSS，Linux 用 /proc/1/stat 的 utime + stime、/proc/uptime 和 /proc/1/status 的 VmRSS，实测 CLK_TCK=100。CPU% = 进程 CPU 时间增量 ÷ 实际采样时长 × 100。100% 对应一个逻辑核心。RSS 是包含共享驻留页的进程内存，单位为 MiB。平均 RSS 取正式采样点算术平均，峰值为最高采样值，可能漏掉瞬时峰值。
-6. 每轮 QPS 和延迟分位数取自 oha。P99 表示约 99% 的响应耗时不超过该值。网页逐列取三轮中位数，包括各轮的峰值 RSS，不合并请求重新计算分位数。原始输出与汇总分别见 [本机](results/mac-all.csv)、[Docker 10 秒](results/single-core.csv)、[Docker 60 秒](results/four-single-core.csv)、[Go 三组](results/go-iris.csv)。缺测不补零。
+1. **Start a fresh process.** All runs used the same Apple Silicon Mac and one server process at a time, without PM2, reverse proxies, or replicas. The runners check the listener, HTTP status, and response body. Response headers can vary by framework.
+2. **Warm up and measure.** oha 1.15.0 sends plain HTTP/1.1 requests over loopback using 100 concurrent connections with connection reuse. Each server stays running between warm-up and the 30-second measurement. The `-w` flag lets in-flight requests finish. Each configuration has three measured runs. Warm-up requests are excluded.
+3. **Control CPU placement.** macOS runs have no CPU affinity restriction. Docker Desktop runs use Debian Bookworm Slim ARM64 in a VM with 10 logical CPUs. The server runs on CPU 1. The load generator and sampler use CPUs 2–9 and share the server's network and PID namespaces. The runner checks the allowed CPU list for every server thread. No extra container memory limit is set. Pinning a virtual CPU does not reserve a physical core.
+4. **Rotate the order.** The macOS and Docker 60-second groups ran Node/Bun/Java, then Bun/Java/Node, then Java/Node/Bun. The Docker 10-second group repeated Node/Bun/Java three times. Native Image and Iris were measured in separate batches. See [Rotate the run order](#rotate-the-run-order) to reproduce the sequence.
+5. **Sample resources.** Every 250 ms or so, the macOS runner reads cumulative process CPU time and RSS from `ps`. Linux uses `utime + stime` from `/proc/1/stat`, elapsed time from `/proc/uptime`, and `VmRSS` from `/proc/1/status`. The measured Linux clock rate was 100 ticks per second. CPU usage equals the change in process CPU time divided by elapsed wall time, multiplied by 100. One fully used logical CPU counts as 100%. Resident set size (RSS) includes shared resident pages and is reported in MiB. Mean RSS is the arithmetic mean of the samples. The sampled peak can miss brief spikes.
+6. **Summarize each metric.** oha reports requests per second (QPS) and latency percentiles for each run. P99 is the latency at or below which approximately 99% of requests complete. The dashboard takes the median of the three run values independently for each metric, including peak RSS. It does not pool requests across runs. Missing measurements stay blank.
 
-## 本机构建与运行
+Download the summaries for [macOS](results/mac-all.csv), [Docker with 10 s warm-up](results/single-core.csv), [Docker with 60 s warm-up](results/four-single-core.csv), or [Go across all three environments](results/go-iris.csv).
 
-以下命令使用 macOS ARM64、Bash、Python 3、curl、lsof、ps 和 oha 1.15.0。准备 Node.js 26.12.1、Bun 1.5.0、Go 1.26.5、Zulu JDK 25 和 27。Native 额外需要 Xcode Command Line Tools 与 GraalVM CE 25.0.2。将 GRAALVM_HOME 指向解压后的 Contents/Home。仓库带 Maven Wrapper 3.10.2，pom 保留 Java 27，由命令覆盖编译目标。若有多个 JDK 25，先检查 /usr/libexec/java_home -v 25 选中的是 Zulu。
+## Build and run on macOS
+
+Run commands from the repository root. The scripts target Apple Silicon and use Bash, Python 3, curl, lsof, ps, and oha 1.15.0. Install the tools needed for your chosen stack from the version table above. Native Image also requires Xcode Command Line Tools and GraalVM CE 25.0.2. Set `GRAALVM_HOME` to the extracted JDK's `Contents/Home` directory.
+
+The repository includes Maven Wrapper 3.10.2. The POM targets Java 27 by default. The build script overrides the target for Java 25. If you have multiple JDK 25 installations, check that `/usr/libexec/java_home -v 25` selects Zulu for the JVM run.
 
 ```sh
-# 按需构建，均在仓库根目录执行
-bash scripts/build-mac.sh nest     # bun install --frozen-lockfile、nest build、Bun Compile
+# Build only the targets you need from the repository root
+bash scripts/build-mac.sh nest     # bun install --frozen-lockfile, nest build, Bun Compile
 bash scripts/build-mac.sh java25
-bash scripts/build-mac.sh java27   # Docker 60 秒 JVM 组
+bash scripts/build-mac.sh java27   # JVM for the Docker 60-second group
 bash scripts/build-mac.sh iris
 export GRAALVM_HOME="/path/to/graalvm/Contents/Home"
 bash scripts/build-mac.sh native
 ```
 
-[完整构建命令](scripts/build-mac.sh) 中的 native 调用 Maven 的 -Pnative native:compile。每次 Spring 构建均先 clean 并将结果保存到 .run/mac。以下命令每次选一条，在另一终端进行手动压测。NestJS 的默认监听地址可能对局域网开放，请在受信任环境运行。
+The [build script](scripts/build-mac.sh) invokes Maven with `-Pnative native:compile` for Native Image. Each Spring build runs `clean` first and saves its output under `.run/mac/`.
+
+For a manual run, choose **one** server command below. NestJS may listen on your LAN by default, so use a trusted network.
 
 ```sh
 PORT=3000 node nestjs/dist/main.js
@@ -60,33 +72,37 @@ PORT=3000 .run/mac/server-aot
 .run/mac/iris-go
 ```
 
+In a second terminal, check the response, warm up the server, and run the benchmark.
+
 ```sh
 curl -i --noproxy '*' http://127.0.0.1:3000/
 oha -z 10s -c 100 -w --no-tui http://127.0.0.1:3000/
 oha -z 30s -c 100 -w --no-tui http://127.0.0.1:3000/
 ```
 
-停止手动服务后可改用自动脚本。每组自动启动和停止服务，独立写入原始记录、采样与 summary.csv。只检查能否启动时在命令前加 SMOKE=1，预热及测量各 1 秒，不作为正式成绩。
+For automated runs, stop any manually started server first. The runner starts and stops each service and writes the raw output, resource samples, and `summary.csv` to a separate directory. To check startup only, prefix a runner command with `SMOKE=1`. This shortens warm-up and measurement to one second each. Exclude smoke tests from benchmark results.
 
 ```sh
 for stack in node bun java native iris; do python3 scripts/mac.py "$stack" || break; done
 ```
 
-## Docker 单核运行
+## Run on a single Docker CPU
 
-先完成本机 nest、java25、java27 的构建。需要 Docker Desktop、tar、unzip、shasum 和 Go。默认复现 Apple Silicon 的 10 vCPU 环境。脚本从官方分发地址取得 Linux ARM64 依赖并核对 SHA-256，使用同一锁文件的 NestJS JS、两份 JAR、Linux 版 Bun、Go 交叉编译和独立的 GraalVM 构建容器。首次运行需要网络。若只测一种服务，可直接查看 [Linux 构建脚本](scripts/build-linux.sh) 中对应步骤。
+First complete the `nest`, `java25`, and `java27` macOS builds. The Linux build requires Docker Desktop, tar, unzip, shasum, Go, and network access on the first run. Configure Docker Desktop with 10 virtual CPUs to match the original setup.
+
+The [Linux build script](scripts/build-linux.sh) downloads Linux ARM64 dependencies from their official distribution sites and verifies SHA-256 checksums. It reuses the NestJS build and both JARs, packages the JS with Linux Bun, cross-compiles Go, and builds Native Image in a separate GraalVM container.
 
 ```sh
 bash scripts/build-linux.sh
-# 每个命令三轮，第二个参数是预热秒数
+# Three runs per stack. The second argument sets warm-up time in seconds.
 for stack in node bun java native iris; do bash scripts/docker.sh "$stack" 60 || break; done
 for stack in node bun java iris; do bash scripts/docker.sh "$stack" 10 || break; done
 ```
 
-[容器启动脚本](scripts/docker.sh) 接受的实际服务命令如下，工作目录为 /app。
+The [Docker runner](scripts/docker.sh) starts the following commands inside the container with `/app` as its working directory.
 
-| 选项 | 容器内启动命令 |
-|---|---|
+| Runner arguments | Server command |
+| --- | --- |
 | node | `./node dist/main.js` |
 | bun | `./server-aot` |
 | java 10 | `./jre/bin/java -jar app25.jar --server.port=3000` |
@@ -94,7 +110,7 @@ for stack in node bun java iris; do bash scripts/docker.sh "$stack" 10 || break;
 | native | `./native-bin/springboot-demo --server.port=3000` |
 | iris | `./iris-go` |
 
-手动复现一轮 Node.js。替换最后的服务命令可以切换技术栈。两个容器通过回环地址通信，无需向主机发布端口。
+To run one Node.js trial manually, use the commands below. Substitute a server command from the table to switch stacks. Both containers communicate over loopback without publishing a host port.
 
 ```bash
 app="$PWD/.run/linux"
@@ -108,11 +124,11 @@ docker stop -t 3 "$id"
 docker rm "$id"
 ```
 
-[采样脚本](scripts/load.sh) 输出的 Linux CSV 依次为 uptime 秒、累计 CPU ticks、RSS KiB。本机 CSV 依次为相对秒数、CPU 秒增量、RSS MiB。可对同一技术栈的独立输出目录执行 `python3 scripts/report.py 目录`。短测、不同环境和不同技术栈不要放在同一目录汇总。
+The [Linux sampler](scripts/load.sh) records uptime in seconds, cumulative CPU ticks, and RSS in KiB. The macOS CSV records elapsed seconds, cumulative process CPU seconds since the first sample, and RSS in MiB. Run `python3 scripts/report.py <directory>` on one stack's output directory. Keep smoke tests, environments, and stacks in separate directories.
 
-## 轮换复测
+## Rotate the run order
 
-每次只测一轮，通过循环重建三轮顺序。每次命令都会打印本轮独立目录。Docker 10 秒组可把每行顺序固定为 node bun java 并将 60 改成 10。Native 和 Iris 另行执行三轮。
+The following loops run one trial per invocation and print each trial's output directory. To reproduce the Docker 10-second group, use `node bun java node bun java node bun java` and change the warm-up argument from 60 to 10. Run Native Image and Iris separately for three trials each where applicable.
 
 ```bash
 for stack in node bun java bun java node java node bun; do
@@ -123,6 +139,6 @@ for stack in node bun java bun java node java node bun; do
 done
 ```
 
-## 解读限制
+## Limitations
 
-各组使用相同响应体，但实际执行路径、运行时和垃圾回收器不同。Iris 和 NestJS 都注入服务，Spring MVC 直接返回字符串。macOS 共享整机资源。单核结果同时受到虚拟化和系统调度影响。后台工作负载与温度未完全控制。Docker 两个预热组还改变了 JVM 版本，不能据此单独归因于预热或版本升级。结果仅适用于这个端点。
+The services return identical bodies, but their request paths, runtimes, and garbage collectors differ. Iris and NestJS inject a service, while the Spring MVC controller returns the response directly. Local runs share the machine with the load generator. Docker results also reflect virtualization and scheduling. Background load and temperature were not fully controlled. The two Docker warm-up groups use different JVM versions, so the comparison cannot isolate the effect of warm-up duration or a JDK upgrade. These measurements describe this endpoint only.
