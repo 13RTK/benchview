@@ -1,4 +1,20 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Benchview · HTTP 性能对比</title>
+<script>
+const systemDark = matchMedia('(prefers-color-scheme: dark)')
+let preference = null
+try { preference = localStorage.getItem('bench-theme') } catch {}
+function applyTheme(){
+  const dark = preference ? preference === 'dark' : systemDark.matches
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+  const button = document.getElementById('theme')
+  if (button) {
+    button.title = dark ? '切换到浅色模式' : '切换到深色模式'
+    button.setAttribute('aria-label', button.title)
+    document.getElementById('follow').checked = !preference
+  }
+}
+applyTheme()
+</script>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#101d36;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}header{background:white;border-bottom:1px solid #dce3ec}.wrap{width:min(1200px,93%);margin:auto}.line,.brand,button,.group,.row,section h2,.checks,label{display:flex;align-items:center;gap:10px}header .line{height:68px}.brand{font-size:25px;font-weight:780;letter-spacing:-1px;margin-right:24px}.brand svg{background:#132445;color:white;border-radius:9px;padding:7px;width:35px;height:35px;stroke-width:3.6}svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}button,select{font:inherit;font-size:14px;font-weight:550;background:white;color:inherit;border:1px solid #cbd5e2;border-radius:8px;padding:9px 14px;cursor:pointer;justify-content:center;white-space:nowrap}button:hover,select:hover{background:#edf3fd;border-color:#8fa5c6}button:focus-visible{outline:3px solid #5397ff}button:disabled{opacity:.5;cursor:default}.right{margin-left:auto}.group{gap:0}.group button{border-radius:0;margin-left:-1px;padding-inline:19px;height:40px}.group button:first-child{border-radius:8px 0 0 8px}.group button:last-child{border-radius:0 8px 8px 0}.group button[aria-pressed=true]{background:#142649;color:white;border-color:#142649;z-index:1}nav button{border:0;color:#576780;background:transparent;border-radius:0;height:68px;padding:0 16px}nav button[aria-pressed=true]{color:#0d60dc;box-shadow:inset 0 -3px currentColor}h1{font-size:clamp(27px,3vw,38px);margin:0 0 7px;letter-spacing:-1px}p{margin:0;color:#59677d;line-height:1.65}.top{margin:30px 0 21px;justify-content:space-between}.filters{margin-bottom:22px;flex-wrap:wrap}.checks{flex-wrap:wrap}.check{font-size:15px;gap:9px}.box{display:grid;place-items:center;color:white;width:19px;height:19px;border-radius:5px;background:var(--color)}.box svg{width:15px;stroke-width:3}.check[aria-pressed=false]{color:#728095;background:transparent}.check[aria-pressed=false] .box{background:white;border:1px solid #abb7c8}.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}section,details,.blank{background:white;border:1px solid #d5dfea;border-radius:15px;padding:19px 22px 22px}section h2{font-size:19px;margin:0 0 18px;gap:9px}h2 svg{width:21px;height:21px}small{font-size:12px;font-weight:450;color:#69758a}.eye{padding:5px;border:none;gap:4px;color:#425370;font-size:12px}.plot{--left:102px;margin:0 68px 29px var(--left);position:relative;border-left:1px solid #adbbcd;border-bottom:1px solid #adbbcd;padding:4px 0}.tick{position:absolute;top:0;height:100%;border-right:1px dashed #dae2ed}.tick span{position:absolute;top:calc(100% + 9px);transform:translateX(-50%);font-size:12px;color:#65758d;white-space:nowrap}.row{width:100%;padding:0;border:0;height:43px;position:relative;justify-content:flex-start;background:transparent;gap:0;text-align:right;border-radius:0}.row:hover{background:#eef4fc}.name{position:absolute;right:calc(100% + 13px);font-size:14px;white-space:normal;line-height:1.15;width:94px}.bar{height:23px;background:var(--color);border-radius:0 4px 4px 0;flex:none}.row:hover .bar{filter:brightness(.9)}b{margin-left:8px;font-size:15px;letter-spacing:-.25px}.muted{font-size:13px;color:#69788e}.pair .row{height:34px}.pair .bar{height:18px}.pair .name{font-size:12px}.pair .newgroup{margin-top:10px}.pc .bar{background:repeating-linear-gradient(135deg,#ffffff48 0px 3px,transparent 3px 7px),var(--color)}.note{font-size:13px;margin:-9px 0 17px;color:#52637e}.blank{grid-column:1/-1;text-align:center}.blank button{margin:14px auto 0}details{margin:20px 0 40px;font-size:14px}summary{cursor:pointer;font-weight:600}details p{margin-top:10px}dialog{border:0;padding:24px;border-radius:16px;color:inherit;width:min(470px,93vw);box-shadow:0 12px 80px #0b193539}dialog::backdrop{background:#0a162855}dialog h2{margin:0;font-size:20px}dialog .list{display:grid;grid-template-columns:1fr 1fr;margin:15px 0;gap:6px}label{padding:9px 4px;cursor:pointer;font-size:14px}input{accent-color:#1168f3;width:18px;height:18px;margin:0}.primary{background:#142649;color:white}.primary:hover{background:#25406b}.tools{flex-wrap:wrap;gap:7px}.tools button{padding:8px 10px}.mobile{display:none}
 @media(max-width:1000px){.charts{grid-template-columns:1fr}.checks{gap:6px}.check{font-size:13px;padding:9px}.plot{margin-right:68px}.brand{margin-right:0}nav button{padding:0 9px}.top{flex-wrap:wrap}.group button{padding:0 12px}}
@@ -21,12 +37,42 @@ section h2{flex-wrap:wrap}
 .links{display:flex;gap:16px;flex-wrap:wrap}
 #docs{border:none;background:none;color:#125bc2;padding:6px 3px}
 @media(max-width:760px){#method{padding:0 17px 20px}.spec{grid-template-columns:1fr;gap:5px}.spec span{margin-bottom:6px}#docs{order:4;margin:0 auto;width:100%;padding:3px 0}header .action{padding-inline:7px}}
+#theme{padding:0;width:39px;height:39px;flex:none}
+[data-theme=light] .sun,[data-theme=dark] .moon{display:none}
+:root{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark;--panel:#151f31;--edge:#34435a;--hint:#b1c0d6;--accent:#8ebdff;background:#0c1320;color:#edf3ff}
+[data-theme=dark] body{background:#0c1320;color:#edf3ff}
+[data-theme=dark] :is(header,section,dialog,details,.blank,.method-top){background:var(--panel);border-color:var(--edge)}
+[data-theme=dark] .brand svg{background:#38598f}
+[data-theme=dark] :is(button,select){background:#1c2a40;border-color:#3c506b}
+[data-theme=dark] :is(nav button,.eye,.row){background:transparent}
+[data-theme=dark] :is(p,small,.tick span,.note,.muted,.eye,nav button,.spec span,#method li){color:var(--hint)}
+[data-theme=dark] :is(#docs,#method a,.source,nav button[aria-pressed=true],.sort){color:var(--accent)}
+[data-theme=dark] :is(button,select):hover{background:#293d5b;border-color:#6485b2}
+[data-theme=dark] :is(.primary,.group button[aria-pressed=true]){background:#9bc4ff;color:#0b1b34;border-color:#9bc4ff}
+[data-theme=dark] .primary:hover{background:#bcd9ff}
+[data-theme=dark] .check[aria-pressed=false]{color:#a7b5c9;background:transparent}
+[data-theme=dark] .check[aria-pressed=false] .box{background:#121d30;border-color:#8398b4}
+[data-theme=dark] .plot{border-color:#637591}
+[data-theme=dark] :is(.tick,.spec){border-color:var(--edge)}
+[data-theme=dark] .bar{filter:brightness(1.13)}
+[data-theme=dark] .row:hover .bar{filter:brightness(1.25)}
+[data-theme=dark] #method pre{background:#0d1625}
+[data-theme=dark] dialog::backdrop{background:#030814b8}
+[data-theme=dark] input{accent-color:var(--accent)}
+@media(max-width:940px){header .line{gap:6px}.brand{margin-right:0}header .action{padding:8px}nav button{padding-inline:6px}}
+@media(max-width:840px){header .line{flex-wrap:wrap;height:auto;padding-top:10px}nav.line{order:5;width:100%;padding:0;justify-content:space-around}nav button{height:44px;flex:1}#theme{width:36px;height:36px}}
+@media(max-width:760px){#theme{margin-left:auto}}
+@media(max-width:435px){header .line .action{font-size:0;gap:0;width:36px;height:36px}.brand{font-size:20px}}
 </style>
-<header><div class="wrap line"><div class="brand" id="brand"></div><nav class="line" id="env"></nav><button class="right" id="docs" onclick="$('method').showModal();$('method').scrollTop=0">测试方法</button><button class="action" id="save">导出 CSV</button><button id="reset" class="action">重置</button></div></header>
+<header><div class="wrap line"><div class="brand" id="brand"></div><nav class="line" id="env"></nav><button class="right" id="docs" onclick="$('method').showModal();$('method').scrollTop=0">测试方法</button><button id="theme" aria-label="切换明暗模式">
+<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>
+<svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+</button><button class="action" id="save" aria-label="导出 CSV" title="导出 CSV">导出 CSV</button><button id="reset" class="action" aria-label="重置" title="重置图表">重置</button></div></header>
 <main class="wrap"><div class="line top"><div><h1 id="heading"></h1><p id="info"></p></div><div id="rounds" class="group"></div></div>
 <div class="line filters"><div class="checks" id="stacks"></div><div class="right line"><select id="warm" aria-label="Docker 预热时间"><option value="0">Docker 预热 60 s</option><option value="2">Docker 预热 10 s</option></select><button id="metrics" class="action">指标设置</button></div></div>
 <p id="note" class="note"></p><div class="charts" id="charts"></div>
-<details><summary>图表使用说明</summary><p><a class="source" href="https://github.com/13RTK/benchview">GitHub 项目与运行命令 ↗</a></p><p>每张图可独立选择升序、降序或原顺序。排序按原始数值计算，切换轮次或筛选后会自动更新。两者对照时，原顺序按技术栈分组。CPU 占用仅表示资源消耗。点击柱子可仅在当前图中隐藏这个结果，点图表右上角的眼睛可重新勾选。导出 CSV 按图中顺序列出可见数据。</p></details></main>
+<details><summary>图表使用说明与外观</summary><label><input type="checkbox" id="follow">明暗模式跟随系统</label><p><a class="source" href="https://github.com/13RTK/benchview">GitHub 项目与运行命令 ↗</a></p><p>每张图可独立选择升序、降序或原顺序。排序按原始数值计算，切换轮次或筛选后会自动更新。两者对照时，原顺序按技术栈分组。CPU 占用仅表示资源消耗。点击柱子可仅在当前图中隐藏这个结果，点图表右上角的眼睛可重新勾选。导出 CSV 按图中顺序列出可见数据。</p></details></main>
 <dialog id="method" aria-labelledby="method-title">
 <div class="line method-top"><h2 id="method-title">测试方法</h2><button class="right eye" aria-label="关闭测试方法" onclick="$('method').close()">✕</button></div>
 <p>三个项目、五种运行方式，共 42 轮正式测试。每个服务只运行一个进程，对同一个 GET / 请求返回 HTTP 200 和 12 字节的 Hello World!。</p>
@@ -58,6 +104,18 @@ bash scripts/docker.sh node 60</pre>
 const data=__DATA__, $=s=>document.getElementById(s), paths={
 bars:'M4 20v-4 M12 20V9 M20 20V3',save:'M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5',reset:'M4 10a8 8 0 1 1 1 7 M4 4v6h6',eye:'M2 12Q12 -3 22 12Q12 27 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0',check:'M4 12l5 5 11-11',metrics:'M3 7h4m5 0h9M3 17h10m5 0h3 M7 7a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0M13 17a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0',cpu:'M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3',time:'M9 2h6m-3 0v3m0 4v5l3 1M12 5a8 8 0 1 0 .01 0M18 7l2-2',ram:'M2 5h20v12H2zM6 9v4m4-4v4m4-4v4m4-4v4M5 17v3m5-3v3m4-3v3m5-3v3'}
 const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[k]+'"/></svg>'
+function chooseTheme(value){
+  preference = value
+  try {
+    if (value) localStorage.setItem('bench-theme',value)
+    else localStorage.removeItem('bench-theme')
+  } catch {}
+  applyTheme()
+}
+$('theme').onclick = () => chooseTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark')
+$('follow').onchange = e => chooseTheme(e.target.checked ? null : document.documentElement.dataset.theme)
+systemDark.addEventListener('change',applyTheme)
+applyTheme()
 $('brand').innerHTML=icon('bars')+'Benchview'
 for(let k of ['save','reset','metrics'])$(k).insertAdjacentHTML('afterbegin',icon(k))
 const names=['吞吐量 QPS','CPU 占用','平均 RSS','峰值 RSS','平均延迟','P50 延迟','P95 延迟','P99 延迟','P99.9 延迟','P99.99 延迟','最大延迟','HTTP 200 请求数','成功率','P90 延迟','最短延迟'], colors=['#116ffa','#00aba1','#8950f7','#ed9406','#df4771'],rn=['第 1 轮','第 2 轮','第 3 轮','中位数'],ord=[0,2,7,1,4,3,5,6,8,9,10,11,12,13,14]
