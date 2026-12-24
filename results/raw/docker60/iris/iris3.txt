@@ -1,0 +1,92 @@
+Cpus_allowed_list:	2-9
+Name:	iris-go
+Cpus_allowed_list:	1
+WARM
+Summary:
+  Success rate:	100.00%
+  Total:	60001.7827 ms
+  Slowest:	61.8020 ms
+  Fastest:	0.0072 ms
+  Average:	0.7559 ms
+  Requests/sec:	132204.6219
+
+  Total data:	90.78 MiB
+  Size/request:	12 B
+  Size/sec:	1.51 MiB
+
+Response time histogram:
+   0.007 ms [1]       |
+   6.187 ms [7932216] |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+  12.366 ms [196]     |
+  18.546 ms [0]       |
+  24.725 ms [0]       |
+  30.905 ms [0]       |
+  37.084 ms [0]       |
+  43.264 ms [0]       |
+  49.443 ms [0]       |
+  55.623 ms [7]       |
+  61.802 ms [93]      |
+
+Response time distribution:
+  10.00% in 0.1492 ms
+  25.00% in 0.3705 ms
+  50.00% in 0.7264 ms
+  75.00% in 1.0849 ms
+  90.00% in 1.3269 ms
+  95.00% in 1.5672 ms
+  99.00% in 2.0349 ms
+  99.90% in 2.6448 ms
+  99.99% in 4.7195 ms
+
+
+Details (average, fastest, slowest):
+  DNS+dialup:	0.1623 ms, 0.0268 ms, 0.8600 ms
+  DNS-lookup:	0.0168 ms, 0.0004 ms, 0.6176 ms
+
+Status code distribution:
+  [200] 7932513 responses
+TEST
+Summary:
+  Success rate:	100.00%
+  Total:	30001.8336 ms
+  Slowest:	9.2064 ms
+  Fastest:	0.0092 ms
+  Average:	0.7296 ms
+  Requests/sec:	136969.5618
+
+  Total data:	47.03 MiB
+  Size/request:	12 B
+  Size/sec:	1.57 MiB
+
+Response time histogram:
+  0.009 ms [1]       |
+  0.929 ms [2718735] |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+  1.849 ms [1319406] |■■■■■■■■■■■■■■■
+  2.768 ms [70181]   |
+  3.688 ms [572]     |
+  4.608 ms [171]     |
+  5.528 ms [59]      |
+  6.447 ms [78]      |
+  7.367 ms [59]      |
+  8.287 ms [14]      |
+  9.206 ms [62]      |
+
+Response time distribution:
+  10.00% in 0.1454 ms
+  25.00% in 0.3603 ms
+  50.00% in 0.7058 ms
+  75.00% in 1.0533 ms
+  90.00% in 1.2743 ms
+  95.00% in 1.4791 ms
+  99.00% in 1.9672 ms
+  99.90% in 2.2354 ms
+  99.99% in 3.7875 ms
+
+
+Details (average, fastest, slowest):
+  DNS+dialup:	0.1740 ms, 0.0308 ms, 0.8379 ms
+  DNS-lookup:	0.0113 ms, 0.0004 ms, 0.4866 ms
+
+Status code distribution:
+  [200] 4109338 responses
+VERIFIED

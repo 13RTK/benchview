@@ -1,0 +1,92 @@
+Cpus_allowed_list:	2-9
+Name:	node-MainThread
+Cpus_allowed_list:	1
+WARM
+Summary:
+  Success rate:	100.00%
+  Total:	10003.6057 ms
+  Slowest:	134.8662 ms
+  Fastest:	0.1489 ms
+  Average:	1.5201 ms
+  Requests/sec:	65730.7994
+
+  Total data:	7.53 MiB
+  Size/request:	12 B
+  Size/sec:	770.28 KiB
+
+Response time histogram:
+    0.149 ms [1]      |
+   13.621 ms [657272] |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+   27.092 ms [222]    |
+   40.564 ms [5]      |
+   54.036 ms [2]      |
+   67.508 ms [8]      |
+   80.979 ms [9]      |
+   94.451 ms [9]      |
+  107.923 ms [8]      |
+  121.394 ms [4]      |
+  134.866 ms [5]      |
+
+Response time distribution:
+  10.00% in 1.3478 ms
+  25.00% in 1.3902 ms
+  50.00% in 1.4367 ms
+  75.00% in 1.4887 ms
+  90.00% in 1.6475 ms
+  95.00% in 1.7460 ms
+  99.00% in 3.0833 ms
+  99.90% in 9.8813 ms
+  99.99% in 18.5262 ms
+
+
+Details (average, fastest, slowest):
+  DNS+dialup:	0.5624 ms, 0.0799 ms, 3.0949 ms
+  DNS-lookup:	0.0576 ms, 0.0004 ms, 2.2322 ms
+
+Status code distribution:
+  [200] 657545 responses
+TEST
+Summary:
+  Success rate:	100.00%
+  Total:	30002.8791 ms
+  Slowest:	72.7383 ms
+  Fastest:	0.4427 ms
+  Average:	1.3660 ms
+  Requests/sec:	73170.8111
+
+  Total data:	25.12 MiB
+  Size/request:	12 B
+  Size/sec:	857.47 KiB
+
+Response time histogram:
+   0.443 ms [1]       |
+   7.672 ms [2194735] |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+  14.902 ms [543]     |
+  22.131 ms [9]       |
+  29.361 ms [9]       |
+  36.590 ms [8]       |
+  43.820 ms [7]       |
+  51.050 ms [6]       |
+  58.279 ms [6]       |
+  65.509 ms [5]       |
+  72.738 ms [6]       |
+
+Response time distribution:
+  10.00% in 1.2232 ms
+  25.00% in 1.2711 ms
+  50.00% in 1.3249 ms
+  75.00% in 1.3862 ms
+  90.00% in 1.4927 ms
+  95.00% in 1.6139 ms
+  99.00% in 2.5596 ms
+  99.90% in 4.8755 ms
+  99.99% in 9.8251 ms
+
+
+Details (average, fastest, slowest):
+  DNS+dialup:	0.2947 ms, 0.0300 ms, 0.8658 ms
+  DNS-lookup:	0.0101 ms, 0.0004 ms, 0.2791 ms
+
+Status code distribution:
+  [200] 2195335 responses
+VERIFIED

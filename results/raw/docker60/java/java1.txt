@@ -1,0 +1,92 @@
+Cpus_allowed_list:	2-9
+Name:	java
+Cpus_allowed_list:	1
+WARM
+Summary:
+  Success rate:	100.00%
+  Total:	60.0089 sec
+  Slowest:	2.8046 sec
+  Fastest:	0.0000 sec
+  Average:	0.0015 sec
+  Requests/sec:	64551.3883
+
+  Total data:	44.33 MiB
+  Size/request:	12 B
+  Size/sec:	756.46 KiB
+
+Response time histogram:
+  0.000 sec [1]       |
+  0.280 sec [3873374] |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+  0.561 sec [146]     |
+  0.841 sec [63]      |
+  1.122 sec [14]      |
+  1.402 sec [13]      |
+  1.683 sec [16]      |
+  1.963 sec [6]       |
+  2.244 sec [7]       |
+  2.524 sec [8]       |
+  2.805 sec [9]       |
+
+Response time distribution:
+  10.00% in 0.0008 sec
+  25.00% in 0.0011 sec
+  50.00% in 0.0013 sec
+  75.00% in 0.0015 sec
+  90.00% in 0.0020 sec
+  95.00% in 0.0029 sec
+  99.00% in 0.0057 sec
+  99.90% in 0.0111 sec
+  99.99% in 0.1929 sec
+
+
+Details (average, fastest, slowest):
+  DNS+dialup:	0.0000 sec, 0.0000 sec, 0.0008 sec
+  DNS-lookup:	0.0000 sec, 0.0000 sec, 0.0005 sec
+
+Status code distribution:
+  [200] 3873657 responses
+TEST
+Summary:
+  Success rate:	100.00%
+  Total:	30002.5989 ms
+  Slowest:	59.2464 ms
+  Fastest:	0.0121 ms
+  Average:	1.2485 ms
+  Requests/sec:	80053.3983
+
+  Total data:	27.49 MiB
+  Size/request:	12 B
+  Size/sec:	938.12 KiB
+
+Response time histogram:
+   0.012 ms [1]       |
+   5.936 ms [2401118] |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+  11.859 ms [572]     |
+  17.782 ms [47]      |
+  23.706 ms [14]      |
+  29.629 ms [15]      |
+  35.553 ms [14]      |
+  41.476 ms [12]      |
+  47.400 ms [6]       |
+  53.323 ms [6]       |
+  59.246 ms [5]       |
+
+Response time distribution:
+  10.00% in 0.7583 ms
+  25.00% in 1.0922 ms
+  50.00% in 1.2336 ms
+  75.00% in 1.4420 ms
+  90.00% in 1.6550 ms
+  95.00% in 1.8246 ms
+  99.00% in 2.3433 ms
+  99.90% in 4.3881 ms
+  99.99% in 10.0938 ms
+
+
+Details (average, fastest, slowest):
+  DNS+dialup:	0.0152 ms, 0.0087 ms, 0.4497 ms
+  DNS-lookup:	0.0016 ms, 0.0004 ms, 0.2515 ms
+
+Status code distribution:
+  [200] 2401810 responses
+VERIFIED

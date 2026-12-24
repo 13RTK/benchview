@@ -1,0 +1,92 @@
+Cpus_allowed_list:	2-9
+Name:	iris-go
+Cpus_allowed_list:	1
+WARM
+Summary:
+  Success rate:	100.00%
+  Total:	10002.3591 ms
+  Slowest:	14.1776 ms
+  Fastest:	0.0099 ms
+  Average:	0.7646 ms
+  Requests/sec:	130687.3697
+
+  Total data:	14.96 MiB
+  Size/request:	12 B
+  Size/sec:	1.50 MiB
+
+Response time histogram:
+   0.010 ms [1]       |
+   1.427 ms [1218573] |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+   2.843 ms [87657]   |■■
+   4.260 ms [582]     |
+   5.677 ms [101]     |
+   7.094 ms [134]     |
+   8.511 ms [78]      |
+   9.927 ms [1]       |
+  11.344 ms [42]      |
+  12.761 ms [0]       |
+  14.178 ms [13]      |
+
+Response time distribution:
+  10.00% in 0.1556 ms
+  25.00% in 0.3782 ms
+  50.00% in 0.7360 ms
+  75.00% in 1.0965 ms
+  90.00% in 1.3270 ms
+  95.00% in 1.5689 ms
+  99.00% in 2.0791 ms
+  99.90% in 2.5505 ms
+  99.99% in 7.1152 ms
+
+
+Details (average, fastest, slowest):
+  DNS+dialup:	0.1848 ms, 0.0338 ms, 0.6191 ms
+  DNS-lookup:	0.0130 ms, 0.0004 ms, 0.4706 ms
+
+Status code distribution:
+  [200] 1307182 responses
+TEST
+Summary:
+  Success rate:	100.00%
+  Total:	30002.3430 ms
+  Slowest:	6.7772 ms
+  Fastest:	0.0103 ms
+  Average:	0.7570 ms
+  Requests/sec:	132014.4896
+
+  Total data:	45.33 MiB
+  Size/request:	12 B
+  Size/sec:	1.51 MiB
+
+Response time histogram:
+  0.010 ms [1]       |
+  0.687 ms [1852985] |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+  1.364 ms [1791628] |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+  2.040 ms [276121]  |■■■■
+  2.717 ms [39347]   |
+  3.394 ms [452]     |
+  4.070 ms [136]     |
+  4.747 ms [53]      |
+  5.424 ms [5]       |
+  6.101 ms [7]       |
+  6.777 ms [9]       |
+
+Response time distribution:
+  10.00% in 0.1549 ms
+  25.00% in 0.3764 ms
+  50.00% in 0.7320 ms
+  75.00% in 1.0905 ms
+  90.00% in 1.3184 ms
+  95.00% in 1.5398 ms
+  99.00% in 2.0423 ms
+  99.90% in 2.2847 ms
+  99.99% in 3.0349 ms
+
+
+Details (average, fastest, slowest):
+  DNS+dialup:	0.1432 ms, 0.0277 ms, 0.4752 ms
+  DNS-lookup:	0.0109 ms, 0.0004 ms, 0.2512 ms
+
+Status code distribution:
+  [200] 3960744 responses
+VERIFIED

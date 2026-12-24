@@ -1,0 +1,92 @@
+Cpus_allowed_list:	2-9
+Name:	iris-go
+Cpus_allowed_list:	1
+WARM
+Summary:
+  Success rate:	100.00%
+  Total:	60002.4162 ms
+  Slowest:	9.6641 ms
+  Fastest:	0.0082 ms
+  Average:	0.7497 ms
+  Requests/sec:	133296.2987
+
+  Total data:	91.53 MiB
+  Size/request:	12 B
+  Size/sec:	1.53 MiB
+
+Response time histogram:
+  0.008 ms [1]       |
+  0.974 ms [5394546] |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+  1.939 ms [2495561] |■■■■■■■■■■■■■■
+  2.905 ms [106243]  |
+  3.871 ms [1196]    |
+  4.836 ms [339]     |
+  5.802 ms [70]      |
+  6.767 ms [36]      |
+  7.733 ms [38]      |
+  8.698 ms [40]      |
+  9.664 ms [30]      |
+
+Response time distribution:
+  10.00% in 0.1535 ms
+  25.00% in 0.3732 ms
+  50.00% in 0.7268 ms
+  75.00% in 1.0826 ms
+  90.00% in 1.3059 ms
+  95.00% in 1.5029 ms
+  99.00% in 2.0002 ms
+  99.90% in 2.2656 ms
+  99.99% in 3.5717 ms
+
+
+Details (average, fastest, slowest):
+  DNS+dialup:	0.1093 ms, 0.0269 ms, 1.0422 ms
+  DNS-lookup:	0.0251 ms, 0.0004 ms, 0.9057 ms
+
+Status code distribution:
+  [200] 7998100 responses
+TEST
+Summary:
+  Success rate:	100.00%
+  Total:	30002.3038 ms
+  Slowest:	4.4657 ms
+  Fastest:	0.0087 ms
+  Average:	0.7519 ms
+  Requests/sec:	132901.1939
+
+  Total data:	45.63 MiB
+  Size/request:	12 B
+  Size/sec:	1.52 MiB
+
+Response time histogram:
+  0.009 ms [1]       |
+  0.454 ms [1216364] |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+  0.900 ms [1261145] |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+  1.346 ms [1177328] |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+  1.792 ms [236578]  |■■■■■■
+  2.237 ms [90598]   |■■
+  2.683 ms [4776]    |
+  3.129 ms [279]     |
+  3.574 ms [145]     |
+  4.020 ms [86]      |
+  4.466 ms [42]      |
+
+Response time distribution:
+  10.00% in 0.1531 ms
+  25.00% in 0.3738 ms
+  50.00% in 0.7286 ms
+  75.00% in 1.0857 ms
+  90.00% in 1.3109 ms
+  95.00% in 1.5174 ms
+  99.00% in 2.0108 ms
+  99.90% in 2.2641 ms
+  99.99% in 2.8205 ms
+
+
+Details (average, fastest, slowest):
+  DNS+dialup:	0.1278 ms, 0.0278 ms, 0.4827 ms
+  DNS-lookup:	0.0126 ms, 0.0004 ms, 0.2642 ms
+
+Status code distribution:
+  [200] 3987342 responses
+VERIFIED

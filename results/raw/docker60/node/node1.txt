@@ -1,0 +1,92 @@
+Cpus_allowed_list:	2-9
+Name:	node-MainThread
+Cpus_allowed_list:	1
+WARM
+Summary:
+  Success rate:	100.00%
+  Total:	60003.5332 ms
+  Slowest:	158.1412 ms
+  Fastest:	0.2438 ms
+  Average:	1.4158 ms
+  Requests/sec:	70588.2100
+
+  Total data:	48.47 MiB
+  Size/request:	12 B
+  Size/sec:	827.21 KiB
+
+Response time histogram:
+    0.244 ms [1]       |
+   16.034 ms [4235351] |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+   31.823 ms [137]     |
+   47.613 ms [6]       |
+   63.403 ms [3]       |
+   79.192 ms [7]       |
+   94.982 ms [10]      |
+  110.772 ms [10]      |
+  126.562 ms [8]       |
+  142.351 ms [3]       |
+  158.141 ms [6]       |
+
+Response time distribution:
+  10.00% in 1.2804 ms
+  25.00% in 1.3127 ms
+  50.00% in 1.3581 ms
+  75.00% in 1.4038 ms
+  90.00% in 1.5562 ms
+  95.00% in 1.7442 ms
+  99.00% in 2.7421 ms
+  99.90% in 5.2402 ms
+  99.99% in 10.4741 ms
+
+
+Details (average, fastest, slowest):
+  DNS+dialup:	2.0382 ms, 0.0698 ms, 7.9000 ms
+  DNS-lookup:	0.1126 ms, 0.0004 ms, 4.0827 ms
+
+Status code distribution:
+  [200] 4235542 responses
+TEST
+Summary:
+  Success rate:	100.00%
+  Total:	30002.3617 ms
+  Slowest:	77.7722 ms
+  Fastest:	0.1089 ms
+  Average:	1.4246 ms
+  Requests/sec:	70162.0100
+
+  Total data:	24.09 MiB
+  Size/request:	12 B
+  Size/sec:	822.21 KiB
+
+Response time histogram:
+   0.109 ms [1]       |
+   7.875 ms [2104397] |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+  15.642 ms [573]     |
+  23.408 ms [10]      |
+  31.174 ms [8]       |
+  38.941 ms [7]       |
+  46.707 ms [7]       |
+  54.473 ms [6]       |
+  62.240 ms [6]       |
+  70.006 ms [5]       |
+  77.772 ms [6]       |
+
+Response time distribution:
+  10.00% in 1.3097 ms
+  25.00% in 1.3385 ms
+  50.00% in 1.3821 ms
+  75.00% in 1.4222 ms
+  90.00% in 1.4839 ms
+  95.00% in 1.7868 ms
+  99.00% in 2.6635 ms
+  99.90% in 4.7753 ms
+  99.99% in 9.1915 ms
+
+
+Details (average, fastest, slowest):
+  DNS+dialup:	0.1672 ms, 0.0532 ms, 0.7374 ms
+  DNS-lookup:	0.0123 ms, 0.0004 ms, 0.4475 ms
+
+Status code distribution:
+  [200] 2105026 responses
+VERIFIED

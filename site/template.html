@@ -1,0 +1,124 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Benchview · HTTP 性能对比</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#101d36;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}header{background:white;border-bottom:1px solid #dce3ec}.wrap{width:min(1200px,93%);margin:auto}.line,.brand,button,.group,.row,section h2,.checks,label{display:flex;align-items:center;gap:10px}header .line{height:68px}.brand{font-size:25px;font-weight:780;letter-spacing:-1px;margin-right:24px}.brand svg{background:#132445;color:white;border-radius:9px;padding:7px;width:35px;height:35px;stroke-width:3.6}svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}button,select{font:inherit;font-size:14px;font-weight:550;background:white;color:inherit;border:1px solid #cbd5e2;border-radius:8px;padding:9px 14px;cursor:pointer;justify-content:center;white-space:nowrap}button:hover,select:hover{background:#edf3fd;border-color:#8fa5c6}button:focus-visible{outline:3px solid #5397ff}button:disabled{opacity:.5;cursor:default}.right{margin-left:auto}.group{gap:0}.group button{border-radius:0;margin-left:-1px;padding-inline:19px;height:40px}.group button:first-child{border-radius:8px 0 0 8px}.group button:last-child{border-radius:0 8px 8px 0}.group button[aria-pressed=true]{background:#142649;color:white;border-color:#142649;z-index:1}nav button{border:0;color:#576780;background:transparent;border-radius:0;height:68px;padding:0 16px}nav button[aria-pressed=true]{color:#0d60dc;box-shadow:inset 0 -3px currentColor}h1{font-size:clamp(27px,3vw,38px);margin:0 0 7px;letter-spacing:-1px}p{margin:0;color:#59677d;line-height:1.65}.top{margin:30px 0 21px;justify-content:space-between}.filters{margin-bottom:22px;flex-wrap:wrap}.checks{flex-wrap:wrap}.check{font-size:15px;gap:9px}.box{display:grid;place-items:center;color:white;width:19px;height:19px;border-radius:5px;background:var(--color)}.box svg{width:15px;stroke-width:3}.check[aria-pressed=false]{color:#728095;background:transparent}.check[aria-pressed=false] .box{background:white;border:1px solid #abb7c8}.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}section,details,.blank{background:white;border:1px solid #d5dfea;border-radius:15px;padding:19px 22px 22px}section h2{font-size:19px;margin:0 0 18px;gap:9px}h2 svg{width:21px;height:21px}small{font-size:12px;font-weight:450;color:#69758a}.eye{padding:5px;border:none;gap:4px;color:#425370;font-size:12px}.plot{--left:102px;margin:0 68px 29px var(--left);position:relative;border-left:1px solid #adbbcd;border-bottom:1px solid #adbbcd;padding:4px 0}.tick{position:absolute;top:0;height:100%;border-right:1px dashed #dae2ed}.tick span{position:absolute;top:calc(100% + 9px);transform:translateX(-50%);font-size:12px;color:#65758d;white-space:nowrap}.row{width:100%;padding:0;border:0;height:43px;position:relative;justify-content:flex-start;background:transparent;gap:0;text-align:right;border-radius:0}.row:hover{background:#eef4fc}.name{position:absolute;right:calc(100% + 13px);font-size:14px;white-space:normal;line-height:1.15;width:94px}.bar{height:23px;background:var(--color);border-radius:0 4px 4px 0;flex:none}.row:hover .bar{filter:brightness(.9)}b{margin-left:8px;font-size:15px;letter-spacing:-.25px}.muted{font-size:13px;color:#69788e}.pair .row{height:34px}.pair .bar{height:18px}.pair .name{font-size:12px}.pair .newgroup{margin-top:10px}.pc .bar{background:repeating-linear-gradient(135deg,#ffffff48 0px 3px,transparent 3px 7px),var(--color)}.note{font-size:13px;margin:-9px 0 17px;color:#52637e}.blank{grid-column:1/-1;text-align:center}.blank button{margin:14px auto 0}details{margin:20px 0 40px;font-size:14px}summary{cursor:pointer;font-weight:600}details p{margin-top:10px}dialog{border:0;padding:24px;border-radius:16px;color:inherit;width:min(470px,93vw);box-shadow:0 12px 80px #0b193539}dialog::backdrop{background:#0a162855}dialog h2{margin:0;font-size:20px}dialog .list{display:grid;grid-template-columns:1fr 1fr;margin:15px 0;gap:6px}label{padding:9px 4px;cursor:pointer;font-size:14px}input{accent-color:#1168f3;width:18px;height:18px;margin:0}.primary{background:#142649;color:white}.primary:hover{background:#25406b}.tools{flex-wrap:wrap;gap:7px}.tools button{padding:8px 10px}.mobile{display:none}
+@media(max-width:1000px){.charts{grid-template-columns:1fr}.checks{gap:6px}.check{font-size:13px;padding:9px}.plot{margin-right:68px}.brand{margin-right:0}nav button{padding:0 9px}.top{flex-wrap:wrap}.group button{padding:0 12px}}
+@media(max-width:760px){.wrap{width:93%}header .line{height:auto;padding-top:12px;flex-wrap:wrap;gap:6px}.brand{font-size:21px}.brand svg{width:31px;height:31px}nav.line{order:5;width:100%;justify-content:space-around;padding:0}nav button{height:46px;flex:1;padding:0 4px}.top{margin:20px 0 14px;gap:14px}.top p{font-size:13px}.group{width:100%}.group button{flex:1;padding:0 5px;height:36px;font-size:13px}.checks{display:grid;grid-template-columns:1fr 1fr;width:100%}.check{justify-content:flex-start;padding:9px 12px}.filters{margin-bottom:16px}.line .action{padding:8px;font-size:13px;gap:5px}.plot{margin-left:77px;margin-right:61px}.name{width:74px;font-size:12px;right:calc(100% + 7px)}section{padding:14px 12px}.charts{gap:13px}section h2{font-size:16px;gap:6px;margin-bottom:10px}small{font-size:11px}.tick span{font-size:10px}.bar{height:19px}b{font-size:12px;margin-left:4px}.row{height:39px}.note{margin-top:0;font-size:12px}.pair .name{font-size:11px}dialog{padding:16px}select{font-size:13px;padding:8px}.desktop{display:none}}
+@media(min-width:761px) and (max-width:1160px){.checks{gap:6px}.check{padding:8px;font-size:13px}}@media(max-width:760px){.checks .check:last-child:nth-child(odd){grid-column:1/-1}.pair .name{white-space:normal}}
+section h2{flex-wrap:wrap}
+.sort{font-size:13px;line-height:1.4;padding:5px 7px;color:#264a80;background:#f5f8fe;border-color:#d5e0ef;cursor:pointer}
+.sort:focus-visible{outline:2px solid #1467df}
+@media(max-width:550px){section h2 small{font-size:11px}section h2{gap:4px}section h2 .sort{font-size:12px;padding:5px 3px}section h2 .eye{padding:4px}section h2 .hint{display:none}}
+#method{width:min(730px,94vw);max-height:86dvh;padding:0 26px 26px;font-size:14px;line-height:1.7;overscroll-behavior:contain}
+.method-top{background:white;padding:18px 0 12px;position:sticky;top:0}
+#method h3{margin:20px 0 8px;font-size:16px}
+#method a,.source{color:#125bc2;font-weight:600;text-decoration:none}
+#method a:hover,.source:hover{text-decoration:underline}
+.spec{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:10px 20px;border-block:1px solid #e0e6f0;padding:14px 0}
+.spec span,#method li{color:#44536b}
+#method ol{padding-left:22px;margin:6px 0 14px}
+#method li+li{margin-top:7px}
+#method pre{background:#f3f6fb;overflow:auto;padding:13px;border-radius:8px;line-height:1.7}
+.links{display:flex;gap:16px;flex-wrap:wrap}
+#docs{border:none;background:none;color:#125bc2;padding:6px 3px}
+@media(max-width:760px){#method{padding:0 17px 20px}.spec{grid-template-columns:1fr;gap:5px}.spec span{margin-bottom:6px}#docs{order:4;margin:0 auto;width:100%;padding:3px 0}header .action{padding-inline:7px}}
+</style>
+<header><div class="wrap line"><div class="brand" id="brand"></div><nav class="line" id="env"></nav><button class="right" id="docs" onclick="$('method').showModal();$('method').scrollTop=0">测试方法</button><button class="action" id="save">导出 CSV</button><button id="reset" class="action">重置</button></div></header>
+<main class="wrap"><div class="line top"><div><h1 id="heading"></h1><p id="info"></p></div><div id="rounds" class="group"></div></div>
+<div class="line filters"><div class="checks" id="stacks"></div><div class="right line"><select id="warm" aria-label="Docker 预热时间"><option value="0">Docker 预热 60 s</option><option value="2">Docker 预热 10 s</option></select><button id="metrics" class="action">指标设置</button></div></div>
+<p id="note" class="note"></p><div class="charts" id="charts"></div>
+<details><summary>图表使用说明</summary><p><a class="source" href="https://github.com/13RTK/benchview">GitHub 项目与运行命令 ↗</a></p><p>每张图可独立选择升序、降序或原顺序。排序按原始数值计算，切换轮次或筛选后会自动更新。两者对照时，原顺序按技术栈分组。CPU 占用仅表示资源消耗。点击柱子可仅在当前图中隐藏这个结果，点图表右上角的眼睛可重新勾选。导出 CSV 按图中顺序列出可见数据。</p></details></main>
+<dialog id="method" aria-labelledby="method-title">
+<div class="line method-top"><h2 id="method-title">测试方法</h2><button class="right eye" aria-label="关闭测试方法" onclick="$('method').close()">✕</button></div>
+<p>三个项目、五种运行方式，共 42 轮正式测试。每个服务只运行一个进程，对同一个 GET / 请求返回 HTTP 200 和 12 字节的 Hello World!。</p>
+<h3>技术栈</h3>
+<div class="spec">
+<a href="https://github.com/13RTK/benchview/tree/main/nestjs">NestJS ↗</a><span>NestJS 12.7.6 · Express 5.3.0<br>Node.js 26.12.1 或 Bun 独立可执行文件。Docker 使用 Bun 1.5.0 Compile + Bytecode。本机使用既有文件，内嵌版本未核实。</span>
+<a href="https://github.com/13RTK/benchview/tree/main/springboot">Spring Boot ↗</a><span>Spring Boot 4.2.1 · Web MVC · Tomcat 11.0.30<br>Zulu JVM 25.0.4.1 或 27.0.1.1。Native Image 使用 GraalVM CE 25.0.2 和 Serial GC。</span>
+<a href="https://github.com/13RTK/benchview/tree/main/iris">Iris MVC ↗</a><span>Go 1.26.5 · Iris MVC 12.2.12<br>Iris 和 NestJS 的控制器调用注入的服务，Spring MVC 控制器直接返回字符串。</span>
+</div>
+<h3>测试流程</h3>
+<ol>
+<li>启动新进程，验证监听状态和响应内容。macOS ARM64 本机不限核心，预热 10 秒，JVM 用 Java 25。</li>
+<li>Docker Desktop 采用 Debian ARM64，10 个逻辑 CPU。服务绑定 CPU 1，oha 和采样使用 CPU 2–9，共享回环网络。预热 10 秒组用 Java 25，未测 Native；60 秒组用 Java 27，含 Native。</li>
+<li>用 oha 1.15.0、100 并发、HTTP/1.1 长连接预热。同一进程再测 30 秒，等待在途请求结束。每组重复三次，预热数据不计入成绩。</li>
+<li>每约 250 ms 采样服务进程。macOS 使用 ps，Linux 读取 /proc。CPU 为进程累计 CPU 时间差除以实际时长，100% 表示一个逻辑核心。RSS 取驻留内存采样平均值和最高值。</li>
+<li>各指标分别取三轮中位数。P99 表示约 99% 的请求在该时长内完成。峰值 RSS 的中位数是三个采样峰值的中间值。</li>
+</ol>
+<p>本机与 Docker 60 秒组的 Node、Bun、JVM 轮换顺序执行。Native 和 Go 分批追加。未完全控制后台负载和温度，版本与核心数也有差异。结果仅适用于本次简单接口。</p>
+<h3>复测命令</h3>
+<p>先按仓库说明准备工具链。在仓库根目录执行下列命令，每次启动一组。将 node 换成 bun、java、native 或 iris 即可选择其他服务。</p>
+<pre>bash scripts/build-mac.sh all
+python3 scripts/mac.py node
+bash scripts/build-linux.sh
+bash scripts/docker.sh node 60</pre>
+<div class="links"><a href="https://github.com/13RTK/benchview#readme">源码与完整运行命令 ↗</a><a href="https://github.com/13RTK/benchview/tree/main/results/raw">逐轮原始数据 ↗</a></div>
+</dialog>
+<dialog id="dlg"><div class="line"><h2 id="dt"></h2><button class="right eye" onclick="dlg.close()" aria-label="关闭">✕</button></div><div class="list" id="opts"></div><div class="line tools"><button onclick="mark(true)">全选</button><button onclick="mark(false)">全不选</button><button id="hide">隐藏图表</button><button class="primary right" id="apply">应用</button></div></dialog>
+<script>
+const data=__DATA__, $=s=>document.getElementById(s), paths={
+bars:'M4 20v-4 M12 20V9 M20 20V3',save:'M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5',reset:'M4 10a8 8 0 1 1 1 7 M4 4v6h6',eye:'M2 12Q12 -3 22 12Q12 27 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0',check:'M4 12l5 5 11-11',metrics:'M3 7h4m5 0h9M3 17h10m5 0h3 M7 7a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0M13 17a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0',cpu:'M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3',time:'M9 2h6m-3 0v3m0 4v5l3 1M12 5a8 8 0 1 0 .01 0M18 7l2-2',ram:'M2 5h20v12H2zM6 9v4m4-4v4m4-4v4m4-4v4M5 17v3m5-3v3m4-3v3m5-3v3'}
+const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[k]+'"/></svg>'
+$('brand').innerHTML=icon('bars')+'Benchview'
+for(let k of ['save','reset','metrics'])$(k).insertAdjacentHTML('afterbegin',icon(k))
+const names=['吞吐量 QPS','CPU 占用','平均 RSS','峰值 RSS','平均延迟','P50 延迟','P95 延迟','P99 延迟','P99.9 延迟','P99.99 延迟','最大延迟','HTTP 200 请求数','成功率','P90 延迟','最短延迟'], colors=['#116ffa','#00aba1','#8950f7','#ed9406','#df4771'],rn=['第 1 轮','第 2 轮','第 3 轮','中位数'],ord=[0,2,7,1,4,3,5,6,8,9,10,11,12,13,14]
+const unit=i=>i===0?'req/s':i===11?'次':[1,12].includes(i)?'%':[2,3].includes(i)?'MiB':'ms'
+const defaults=()=>({sort:{},e:1,d:0,r:3,off:[],hidden:[],sets:[[0,2,7,1],[0,4,7,8,1,2,3],[0,2,7,1]]})
+let s=defaults(),csv=[],options=[],editing
+try{s=JSON.parse(localStorage.getItem('bench-v2'))||s}catch{}
+s.sort ??= {}
+const envs=()=>s.e===2?[1,s.d]:[s.e===1?1:s.d], title=(e,k)=>['Bun AOT',e===0?'Java 27':'Java 25','Node.js','GraalVM Native','Go · Iris MVC'][k],short=e=>e===1?'本机':'Docker',flip=(a,k)=>a.includes(k)?a.filter(v=>v!==k):[...a,k]
+function items(i){return [0,1,2,3,4].flatMap(k=>envs().map(e=>({e,k,v:data[e][k]?.[s.r][i],id:[i,e,k].join('-')}))).filter(x=>x.v!=null)}
+function fmt(v,i){let n=i===0||i===11?0:unit(i)==='ms'?4:2;return v.toLocaleString('en-US',{maximumFractionDigits:n,minimumFractionDigits:n})}
+function changeSort(i,order){
+ s.sort[i]=order
+ render()
+ $('sort-'+i).focus({preventScroll:true})
+}
+function chart(i){
+ let all=items(i).filter(x=>!s.off.includes(x.k)), shown=all.filter(x=>!s.hidden.includes(x.id)),count=all.length-shown.length
+ const order=s.sort[i]??([0,11,12].includes(i)?'desc':'asc')
+ if(order!=='original') shown.sort((a,b)=>order==='asc'?a.v-b.v:b.v-a.v)
+ const picker='<select class="right sort" id="sort-'+i+'" aria-label="'+names[i]+'排序" onchange="changeSort('+i+',this.value)">'+[['desc','↓ 降序'],['asc','↑ 升序'],['original','原顺序']].map(([v,t])=>'<option value="'+v+'" '+(v===order?'selected':'')+'>'+t+'</option>').join('')+'</select>'
+ let max=Math.max(...shown.map(x=>x.v),0.001), power=10**Math.floor(Math.log10(max/4)),step=[1,1.25,1.5,2,2.5,3,3.5,4,5,6,7,8,9,10].find(x=>x*power>=max/4)*power
+ let cap=step*4,grid=[0,1,2,3,4].map(j=>'<div class="tick" style="left:'+j*25+'%"><span>'+(step*j>=1000000?+(step*j/1000000).toFixed(2)+'M':step*j>=1000?+(step*j/1000).toFixed(2)+'k':+(step*j).toFixed(4))+'</span></div>').join('')
+ let rows=shown.map(({e,k,v,id},index)=>{
+ let t=title(e,k),l=s.e===2?(k===3?'GraalVM':k===4?'Go · Iris':t)+'<br>'+short(e):t
+ csv.push([short(e),e===0?60:10,rn[s.r],k===4?'Iris MVC':k===0||k===2?'NestJS':'Spring Boot',t,names[i],v,unit(i)])
+ return '<button class="row '+(order==='original'&&index&&shown[index-1].k!==k?'newgroup ':'')+(s.e===2&&e===1?'pc':'')+'" style="--color:'+colors[k]+'" title="'+short(e)+' · '+t+' · '+v+' '+unit(i)+'，点击隐藏" onclick="toggleBar(\''+id+'\')"><span class="name">'+l+'</span><span class="bar" style="width:'+100*v/cap+'%"></span><b>'+fmt(v,i)+'</b></button>'
+ }).join('')
+ let dir=i===1?'':i===0||i===11||i===12?'↑ 越高越好':'↓ 越低越好'
+ return '<section><h2>'+icon(i===1?'cpu':[2,3].includes(i)?'ram':unit(i)==='ms'?'time':'bars')+names[i]+'<small>'+unit(i)+'<span class="hint">　'+dir+'</span></small>'+picker+'<button class="eye" aria-label="设置'+names[i]+'可见性" onclick="edit('+i+')">'+(count?'隐藏 '+count:'')+icon('eye')+'</button></h2>'+(rows?'<div class="plot '+(s.e===2?'pair':'')+'">'+grid+rows+'</div>':all.length?'<button onclick="edit('+i+')">选择要显示的结果</button>':'<p>已选技术栈没有此项数据</p>')+'</section>'
+}
+function render(){
+ try{localStorage.setItem('bench-v2',JSON.stringify(s))}catch{}
+ csv=[['环境','预热秒数','轮次','框架','技术栈','指标','数值','单位']]
+ let pc=s.e===1,pair=s.e===2
+ $('heading').textContent=['单核性能对比','本机单实例性能','本机与 Docker 对照'][s.e]
+ $('info').textContent='oha 1.15.0　·　100 并发　·　30 s 测试　·　'+(pc?'10 s 预热，未限制核心数':pair?'本机预热 10 s，Docker 单核':'Linux ARM64')
+ $('warm').style.display=pc?'none':'';$('warm').value=s.d
+ $('note').textContent=pc?'CPU 每 100% 代表一个逻辑核心。RSS 为服务进程的常驻内存。':pair?'斜纹为本机，实色为 Docker。本机不限核心，Docker 限单核。不同系统、版本和预热时长会影响结果。':s.d?'此组使用 Java 25，未测 GraalVM Native。':''
+ $('note').hidden=!$('note').textContent
+ for(let [id,key,list] of [['env','e',['Docker 单核','本机 macOS','两者对照']],['rounds','r',rn]])$(id).innerHTML=(key==='r'?[3,0,1,2]:[0,1,2]).map(j=>'<button aria-pressed="'+(s[key]===j)+'" onclick="s.'+key+'='+j+';render()">'+list[j]+'</button>').join('')
+ $('stacks').innerHTML=[0,1,2,3,4].filter(k=>envs().some(e=>data[e][k])).map(k=>'<button class="check" style="--color:'+colors[k]+'" aria-pressed="'+!s.off.includes(k)+'" onclick="s.off=flip(s.off,'+k+');render()"><span class="box">'+icon('check')+'</span>'+(pair&&k===1?'Java JVM':title(envs()[0],k))+'</button>').join('')
+ let active=(pc?[0,2,1,3,...ord.filter(j=>![0,2,1,3].includes(j))]:ord).filter(i=>s.sets[s.e].includes(i)&&items(i).length)
+ $('charts').innerHTML=!active.length?'<div class="blank">暂无可见指标<button onclick="edit(-1)">选择指标</button></div>':!items(0).some(x=>!s.off.includes(x.k))?'<div class="blank">所有技术栈已隐藏<button onclick="s.off=[];render()">显示所有技术栈</button></div>':active.map(chart).join('')
+ $('save').disabled=csv.length===1
+}
+function toggleBar(id){s.hidden=flip(s.hidden,id);render()}
+function edit(i){
+ editing=i
+ $('dt').textContent=i<0?'指标设置':names[i]+' · 显示结果'
+ $('hide').hidden=i<0;$('hide').style.display=i<0?'none':''
+ options=i<0?ord.filter(j=>items(j).length).map(j=>[j,names[j],s.sets[s.e].includes(j)]):items(i).filter(x=>!s.off.includes(x.k)).map(x=>[x.id,(s.e===2?short(x.e)+' ':'')+title(x.e,x.k),!s.hidden.includes(x.id)])
+ $('opts').innerHTML=options.map(([key,t,on])=>'<label><input type="checkbox" '+(on?'checked':'')+'>'+t+'</label>').join('')
+ $('dlg').showModal()
+}
+function mark(on){document.querySelectorAll('#opts input').forEach(el=>el.checked=on)}
+$('hide').onclick=()=>{s.sets[s.e]=s.sets[s.e].filter(x=>x!==editing);$('dlg').close();render()}
+$('apply').onclick=()=>{let checks=document.querySelectorAll('#opts input');options.forEach(([key],j)=>{let a=editing<0?s.sets[s.e]:s.hidden;if(a.includes(key)!==(editing<0?checks[j].checked:!checks[j].checked)){if(a.includes(key))a.splice(a.indexOf(key),1);else a.push(key)}});$('dlg').close();render()}
+$('metrics').onclick=()=>edit(-1)
+$('warm').onchange=e=>{s.d=+e.target.value;render()}
+$('reset').onclick=()=>{s=defaults();render()}
+$('save').onclick=()=>{let a=document.createElement('a');a.download='Benchview-'+['Docker','macOS','对照'][s.e]+'-'+rn[s.r]+'.csv';a.href=URL.createObjectURL(new Blob(['\ufeff'+csv.map(row=>row.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+render()
+</script></html>

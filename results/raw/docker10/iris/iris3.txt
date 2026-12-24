@@ -1,0 +1,92 @@
+Cpus_allowed_list:	2-9
+Name:	iris-go
+Cpus_allowed_list:	1
+WARM
+Summary:
+  Success rate:	100.00%
+  Total:	10003.1419 ms
+  Slowest:	8.0774 ms
+  Fastest:	0.0093 ms
+  Average:	0.7738 ms
+  Requests/sec:	129127.9296
+
+  Total data:	14.78 MiB
+  Size/request:	12 B
+  Size/sec:	1.48 MiB
+
+Response time histogram:
+  0.009 ms [1]      |
+  0.816 ms [709974] |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+  1.623 ms [519520] |■■■■■■■■■■■■■■■■■■■■■■■
+  2.430 ms [61372]  |■■
+  3.237 ms [696]    |
+  4.043 ms [76]     |
+  4.850 ms [3]      |
+  5.657 ms [0]      |
+  6.464 ms [0]      |
+  7.271 ms [1]      |
+  8.077 ms [42]     |
+
+Response time distribution:
+  10.00% in 0.1575 ms
+  25.00% in 0.3822 ms
+  50.00% in 0.7452 ms
+  75.00% in 1.1107 ms
+  90.00% in 1.3472 ms
+  95.00% in 1.6038 ms
+  99.00% in 2.1263 ms
+  99.90% in 2.3816 ms
+  99.99% in 3.1996 ms
+
+
+Details (average, fastest, slowest):
+  DNS+dialup:	0.1506 ms, 0.0323 ms, 1.1088 ms
+  DNS-lookup:	0.0219 ms, 0.0004 ms, 0.8186 ms
+
+Status code distribution:
+  [200] 1291685 responses
+TEST
+Summary:
+  Success rate:	100.00%
+  Total:	30002.2199 ms
+  Slowest:	6.0513 ms
+  Fastest:	0.0090 ms
+  Average:	0.7861 ms
+  Requests/sec:	127135.3589
+
+  Total data:	43.65 MiB
+  Size/request:	12 B
+  Size/sec:	1.45 MiB
+
+Response time histogram:
+  0.009 ms [1]       |
+  0.613 ms [1527207] |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+  1.217 ms [1552234] |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+  1.822 ms [614391]  |■■■■■■■■■■■■
+  2.426 ms [116854]  |■■
+  3.030 ms [2637]    |
+  3.634 ms [464]     |
+  4.239 ms [324]     |
+  4.843 ms [197]     |
+  5.447 ms [33]      |
+  6.051 ms [1]       |
+
+Response time distribution:
+  10.00% in 0.1602 ms
+  25.00% in 0.3889 ms
+  50.00% in 0.7572 ms
+  75.00% in 1.1295 ms
+  90.00% in 1.3668 ms
+  95.00% in 1.6224 ms
+  99.00% in 2.1527 ms
+  99.90% in 2.4211 ms
+  99.99% in 3.9364 ms
+
+
+Details (average, fastest, slowest):
+  DNS+dialup:	0.1388 ms, 0.0302 ms, 0.7562 ms
+  DNS-lookup:	0.0099 ms, 0.0004 ms, 0.2765 ms
+
+Status code distribution:
+  [200] 3814343 responses
+VERIFIED

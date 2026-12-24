@@ -1,0 +1,92 @@
+Cpus_allowed_list:	2-9
+Name:	java
+Cpus_allowed_list:	1
+WARM
+Summary:
+  Success rate:	100.00%
+  Total:	10.0079 sec
+  Slowest:	2.7263 sec
+  Fastest:	0.0000 sec
+  Average:	0.0045 sec
+  Requests/sec:	22270.8390
+
+  Total data:	2.55 MiB
+  Size/request:	12 B
+  Size/sec:	260.99 KiB
+
+Response time histogram:
+  0.000 sec [1]      |
+  0.273 sec [222533] |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+  0.545 sec [200]    |
+  0.818 sec [85]     |
+  1.091 sec [38]     |
+  1.363 sec [10]     |
+  1.636 sec [9]      |
+  1.908 sec [5]      |
+  2.181 sec [2]      |
+  2.454 sec [0]      |
+  2.726 sec [1]      |
+
+Response time distribution:
+  10.00% in 0.0004 sec
+  25.00% in 0.0019 sec
+  50.00% in 0.0025 sec
+  75.00% in 0.0034 sec
+  90.00% in 0.0060 sec
+  95.00% in 0.0067 sec
+  99.00% in 0.0158 sec
+  99.90% in 0.4157 sec
+  99.99% in 1.2134 sec
+
+
+Details (average, fastest, slowest):
+  DNS+dialup:	0.0000 sec, 0.0000 sec, 0.0006 sec
+  DNS-lookup:	0.0000 sec, 0.0000 sec, 0.0004 sec
+
+Status code distribution:
+  [200] 222884 responses
+TEST
+Summary:
+  Success rate:	100.00%
+  Total:	30003.1984 ms
+  Slowest:	33.5517 ms
+  Fastest:	0.0142 ms
+  Average:	1.4580 ms
+  Requests/sec:	68553.1580
+
+  Total data:	23.54 MiB
+  Size/request:	12 B
+  Size/sec:	803.36 KiB
+
+Response time histogram:
+   0.014 ms [1]       |
+   3.368 ms [1993767] |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+   6.722 ms [61614]   |
+  10.075 ms [1072]    |
+  13.429 ms [117]     |
+  16.783 ms [85]      |
+  20.137 ms [149]     |
+  23.490 ms [3]       |
+  26.844 ms [1]       |
+  30.198 ms [2]       |
+  33.552 ms [3]       |
+
+Response time distribution:
+  10.00% in 0.8142 ms
+  25.00% in 1.1564 ms
+  50.00% in 1.3377 ms
+  75.00% in 1.6141 ms
+  90.00% in 1.9477 ms
+  95.00% in 2.3262 ms
+  99.00% in 5.2867 ms
+  99.90% in 6.4624 ms
+  99.99% in 15.7921 ms
+
+
+Details (average, fastest, slowest):
+  DNS+dialup:	0.0158 ms, 0.0084 ms, 0.7357 ms
+  DNS-lookup:	0.0019 ms, 0.0004 ms, 0.5090 ms
+
+Status code distribution:
+  [200] 2056814 responses
+VERIFIED

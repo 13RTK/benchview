@@ -1,0 +1,92 @@
+Cpus_allowed_list:	2-9
+Name:	springboot-demo
+Cpus_allowed_list:	1
+WARM
+Summary:
+  Success rate:	100.00%
+  Total:	60003.1089 ms
+  Slowest:	152.5329 ms
+  Fastest:	0.0205 ms
+  Average:	2.4186 ms
+  Requests/sec:	41332.6917
+
+  Total data:	28.38 MiB
+  Size/request:	12 B
+  Size/sec:	484.37 KiB
+
+Response time histogram:
+    0.020 ms [1]       |
+   15.272 ms [2478797] |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+   30.523 ms [1064]    |
+   45.774 ms [124]     |
+   61.025 ms [31]      |
+   76.277 ms [19]      |
+   91.528 ms [15]      |
+  106.779 ms [15]      |
+  122.030 ms [14]      |
+  137.282 ms [6]       |
+  152.533 ms [4]       |
+
+Response time distribution:
+  10.00% in 1.3667 ms
+  25.00% in 2.0493 ms
+  50.00% in 2.3321 ms
+  75.00% in 2.7795 ms
+  90.00% in 3.2851 ms
+  95.00% in 3.6523 ms
+  99.00% in 6.6931 ms
+  99.90% in 12.3827 ms
+  99.99% in 28.5048 ms
+
+
+Details (average, fastest, slowest):
+  DNS+dialup:	0.0180 ms, 0.0090 ms, 0.6778 ms
+  DNS-lookup:	0.0024 ms, 0.0005 ms, 0.3800 ms
+
+Status code distribution:
+  [200] 2480090 responses
+TEST
+Summary:
+  Success rate:	100.00%
+  Total:	30003.2173 ms
+  Slowest:	295.9590 ms
+  Fastest:	0.0220 ms
+  Average:	2.4050 ms
+  Requests/sec:	41565.0091
+
+  Total data:	14.27 MiB
+  Size/request:	12 B
+  Size/sec:	487.09 KiB
+
+Response time histogram:
+    0.022 ms [1]       |
+   29.616 ms [1246703] |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+   59.209 ms [121]     |
+   88.803 ms [117]     |
+  118.397 ms [56]      |
+  147.991 ms [44]      |
+  177.584 ms [17]      |
+  207.178 ms [15]      |
+  236.772 ms [9]       |
+  266.365 ms [0]       |
+  295.959 ms [1]       |
+
+Response time distribution:
+  10.00% in 1.3344 ms
+  25.00% in 2.0279 ms
+  50.00% in 2.3076 ms
+  75.00% in 2.7510 ms
+  90.00% in 3.2503 ms
+  95.00% in 3.5992 ms
+  99.00% in 6.7707 ms
+  99.90% in 12.4884 ms
+  99.99% in 98.4844 ms
+
+
+Details (average, fastest, slowest):
+  DNS+dialup:	0.0176 ms, 0.0097 ms, 0.8753 ms
+  DNS-lookup:	0.0022 ms, 0.0005 ms, 0.6871 ms
+
+Status code distribution:
+  [200] 1247084 responses
+VERIFIED

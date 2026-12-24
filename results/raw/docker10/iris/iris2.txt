@@ -1,0 +1,92 @@
+Cpus_allowed_list:	2-9
+Name:	iris-go
+Cpus_allowed_list:	1
+WARM
+Summary:
+  Success rate:	100.00%
+  Total:	10002.5833 ms
+  Slowest:	6.5552 ms
+  Fastest:	0.0100 ms
+  Average:	0.8013 ms
+  Requests/sec:	124703.1860
+
+  Total data:	14.27 MiB
+  Size/request:	12 B
+  Size/sec:	1.43 MiB
+
+Response time histogram:
+  0.010 ms [1]      |
+  0.664 ms [530481] |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+  1.319 ms [535939] |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+  1.974 ms [154574] |■■■■■■■■■
+  2.628 ms [26008]  |■
+  3.283 ms [273]    |
+  3.937 ms [35]     |
+  4.592 ms [0]      |
+  5.246 ms [0]      |
+  5.901 ms [1]      |
+  6.555 ms [42]     |
+
+Response time distribution:
+  10.00% in 0.1637 ms
+  25.00% in 0.3982 ms
+  50.00% in 0.7744 ms
+  75.00% in 1.1544 ms
+  90.00% in 1.3953 ms
+  95.00% in 1.6309 ms
+  99.00% in 2.1668 ms
+  99.90% in 2.4245 ms
+  99.99% in 3.1088 ms
+
+
+Details (average, fastest, slowest):
+  DNS+dialup:	0.2194 ms, 0.0292 ms, 0.6617 ms
+  DNS-lookup:	0.0131 ms, 0.0004 ms, 0.4866 ms
+
+Status code distribution:
+  [200] 1247354 responses
+TEST
+Summary:
+  Success rate:	100.00%
+  Total:	30011.2079 ms
+  Slowest:	17.8017 ms
+  Fastest:	0.0126 ms
+  Average:	0.7994 ms
+  Requests/sec:	125023.1250
+
+  Total data:	42.94 MiB
+  Size/request:	12 B
+  Size/sec:	1.43 MiB
+
+Response time histogram:
+   0.013 ms [1]       |
+   1.792 ms [3619327] |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+   3.570 ms [131591]  |■
+   5.349 ms [617]     |
+   7.128 ms [237]     |
+   8.907 ms [105]     |
+  10.686 ms [83]      |
+  12.465 ms [22]      |
+  14.244 ms [32]      |
+  16.023 ms [44]      |
+  17.802 ms [36]      |
+
+Response time distribution:
+  10.00% in 0.1630 ms
+  25.00% in 0.3957 ms
+  50.00% in 0.7705 ms
+  75.00% in 1.1481 ms
+  90.00% in 1.3890 ms
+  95.00% in 1.6361 ms
+  99.00% in 2.1743 ms
+  99.90% in 2.4736 ms
+  99.99% in 6.2782 ms
+
+
+Details (average, fastest, slowest):
+  DNS+dialup:	0.1346 ms, 0.0276 ms, 0.3712 ms
+  DNS-lookup:	0.0052 ms, 0.0004 ms, 0.1604 ms
+
+Status code distribution:
+  [200] 3752095 responses
+VERIFIED

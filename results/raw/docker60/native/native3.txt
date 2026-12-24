@@ -1,0 +1,92 @@
+Cpus_allowed_list:	2-9
+Name:	springboot-demo
+Cpus_allowed_list:	1
+WARM
+Summary:
+  Success rate:	100.00%
+  Total:	60003.5613 ms
+  Slowest:	175.8994 ms
+  Fastest:	0.0210 ms
+  Average:	2.3951 ms
+  Requests/sec:	41738.7559
+
+  Total data:	28.66 MiB
+  Size/request:	12 B
+  Size/sec:	489.13 KiB
+
+Response time histogram:
+    0.021 ms [1]       |
+   17.609 ms [2503661] |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+   35.197 ms [464]     |
+   52.784 ms [133]     |
+   70.372 ms [60]      |
+   87.960 ms [38]      |
+  105.548 ms [41]      |
+  123.136 ms [34]      |
+  140.724 ms [25]      |
+  158.312 ms [6]       |
+  175.899 ms [11]      |
+
+Response time distribution:
+  10.00% in 1.3562 ms
+  25.00% in 2.0322 ms
+  50.00% in 2.3080 ms
+  75.00% in 2.7443 ms
+  90.00% in 3.2468 ms
+  95.00% in 3.6119 ms
+  99.00% in 6.6069 ms
+  99.90% in 12.1770 ms
+  99.99% in 46.8762 ms
+
+
+Details (average, fastest, slowest):
+  DNS+dialup:	0.0179 ms, 0.0090 ms, 1.3896 ms
+  DNS-lookup:	0.0023 ms, 0.0004 ms, 0.7637 ms
+
+Status code distribution:
+  [200] 2504474 responses
+TEST
+Summary:
+  Success rate:	100.00%
+  Total:	30003.3291 ms
+  Slowest:	92.5120 ms
+  Fastest:	0.0220 ms
+  Average:	2.3997 ms
+  Requests/sec:	41656.5773
+
+  Total data:	14.30 MiB
+  Size/request:	12 B
+  Size/sec:	488.16 KiB
+
+Response time histogram:
+   0.022 ms [1]       |
+   9.271 ms [1247469] |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+  18.520 ms [2062]    |
+  27.769 ms [119]     |
+  37.018 ms [79]      |
+  46.267 ms [65]      |
+  55.516 ms [17]      |
+  64.765 ms [6]       |
+  74.014 ms [5]       |
+  83.263 ms [6]       |
+  92.512 ms [7]       |
+
+Response time distribution:
+  10.00% in 1.3700 ms
+  25.00% in 2.0411 ms
+  50.00% in 2.3106 ms
+  75.00% in 2.7562 ms
+  90.00% in 3.2484 ms
+  95.00% in 3.6399 ms
+  99.00% in 6.7020 ms
+  99.90% in 11.6988 ms
+  99.99% in 35.2399 ms
+
+
+Details (average, fastest, slowest):
+  DNS+dialup:	0.0182 ms, 0.0095 ms, 0.6546 ms
+  DNS-lookup:	0.0023 ms, 0.0004 ms, 0.3816 ms
+
+Status code distribution:
+  [200] 1249836 responses
+VERIFIED

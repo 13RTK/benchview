@@ -1,0 +1,10 @@
+.netlify/
+.run/
+.DS_Store
+.env*
+.idea/
+node_modules/
+target/
+dist/
+*.log
+__pycache__/
