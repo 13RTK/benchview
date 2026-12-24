@@ -67,24 +67,35 @@ section h2{flex-wrap:wrap}
 #stacks .check{white-space:normal;line-height:1.3}
 @media(min-width:761px){.name{font-size:13px}.plot:not(.pair) .row{min-height:46px}}
 @media(max-width:760px){.plot:not(.pair) .row{min-height:51px}.name{font-size:11px}}
+ .series{gap:14px;flex-wrap:wrap;margin-bottom:15px}
+.series strong{font-size:15px}
+.series button{font-size:13px;height:32px;padding:0 12px}
+#opts label{overflow-wrap:anywhere;min-width:0}
+#opts input{flex:none}
+@media(min-width:761px){#stacks{gap:6px}#stacks .check{font-size:14px;padding:9px 10px}}
+@media(max-width:760px){.series{gap:8px;justify-content:space-between}.series strong{font-size:14px}.series .group{width:auto}.series button{padding:0 8px}.pair .row{height:39px}}
 </style>
 <header><div class="wrap line"><div class="brand" id="brand"></div><nav class="line" id="env"></nav><button class="right" id="docs" onclick="$('method').showModal();$('method').scrollTop=0">测试方法</button><button id="theme" aria-label="切换明暗模式">
 <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>
 <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
 </button><button class="action" id="save" aria-label="导出 CSV" title="导出 CSV">导出 CSV</button><button id="reset" class="action" aria-label="重置" title="重置图表">重置</button></div></header>
 <main class="wrap"><div class="line top"><div><h1 id="heading"></h1><p id="info"></p></div><div id="rounds" class="group"></div></div>
+<div class="line series"><strong>Bun Compile + Bytecode</strong><div class="group" id="series"></div></div>
 <div class="line filters"><div class="checks" id="stacks"></div><div class="right line"><select id="warm" aria-label="Docker 预热时间"><option value="0">Docker 预热 60 s</option><option value="2">Docker 预热 10 s</option></select><button id="metrics" class="action">指标设置</button></div></div>
 <p id="note" class="note"></p><div class="charts" id="charts"></div>
 <details><summary>图表使用说明与外观</summary><label><input type="checkbox" id="follow">明暗模式跟随系统</label><p><a class="source" href="https://github.com/13RTK/benchview">GitHub 项目与运行命令 ↗</a></p><p>每张图可独立选择升序、降序或原顺序。排序按原始数值计算，切换轮次或筛选后会自动更新。两者对照时，原顺序按技术栈分组。CPU 占用仅表示资源消耗。点击柱子可仅在当前图中隐藏这个结果，点图表右上角的眼睛可重新勾选。导出 CSV 按图中顺序列出可见数据。</p></details></main>
 <dialog id="method" aria-labelledby="method-title">
 <div class="line method-top"><h2 id="method-title">测试方法</h2><button class="right eye" aria-label="关闭测试方法" onclick="$('method').close()">✕</button></div>
-<p>三个项目、五种运行方式，共 42 轮正式测试。每个服务只运行一个进程，对同一个 GET / 请求返回 HTTP 200 和 12 字节的 Hello World!。</p>
+<p>三个项目，原始测试 42 轮，另有 18 轮 Bun JIT 开关对照。每个服务只运行一个进程，对同一个 GET / 请求返回 HTTP 200 和 12 字节的 Hello World!。</p>
 <h3>技术栈</h3>
 <div class="spec">
-<a href="https://github.com/13RTK/benchview/tree/main/nestjs">NestJS ↗</a><span>NestJS 12.7.6 · Express 5.3.0<br>Node.js 26.12.1 或 Bun 独立可执行文件。Bun Compile + Bytecode 在构建时生成字节码，默认仍保留 JavaScriptCore 运行时 JIT。Docker 使用 Bun 1.5.0。本机使用既有文件，内嵌版本未核实。</span>
+<a href="https://github.com/13RTK/benchview/tree/main/nestjs">NestJS ↗</a><span>NestJS 12.7.6 · Express 5.3.0<br>Node.js 26.12.1 或 Bun 独立可执行文件。Bun Compile + Bytecode 在构建时生成字节码，默认仍保留 JavaScriptCore 运行时 JIT。本次对照均用 Bun 1.5.0。历史本机使用既有文件，构建参数与内嵌版本未核实。</span>
 <a href="https://github.com/13RTK/benchview/tree/main/springboot">Spring Boot ↗</a><span>Spring Boot 4.2.1 · Web MVC · Tomcat 11.0.30<br>Zulu JVM 25.0.4.1 或 27.0.1.1。Native Image 使用 GraalVM CE 25.0.2 和 Serial GC。</span>
 <a href="https://github.com/13RTK/benchview/tree/main/iris">Iris MVC ↗</a><span>Go 1.26.5 · Iris MVC 12.2.12<br>Iris 和 NestJS 的控制器调用注入的服务，Spring MVC 控制器直接返回字符串。</span>
 </div>
+<h3>Bun Compile + Bytecode · JIT 对照</h3>
+<p>每个平台上的两种模式使用同一个可执行文件。默认开启 JIT；关闭组通过 BUN_JSC_useJIT=false 解释执行字节码，不会将应用提前编译成机器码。每轮从 JavaScriptCore 启动输出核对 useJIT、Baseline、DFG、FTL 和正则 JIT 状态，按环境校验文件摘要。两种模式交替测试，各跑 3 轮。</p>
+<p>「本次对照」使用同一批测试的开关数据。「历史数据」恢复最初的 Bun 测量值，其余技术栈保持不变。本次对照的 18 轮全部重测，本机使用端口 18377，Docker 使用端口 3000。建议同时查看各轮，后台负载可能不同。</p>
 <h3>测试流程</h3>
 <ol>
 <li>启动新进程，验证监听状态和响应内容。macOS ARM64 本机不限核心，预热 10 秒，JVM 用 Java 25。</li>
@@ -99,7 +110,8 @@ section h2{flex-wrap:wrap}
 <pre>bash scripts/build-mac.sh all
 python3 scripts/mac.py node
 bash scripts/build-linux.sh
-bash scripts/docker.sh node 60</pre>
+bash scripts/docker.sh node 60
+BENCH_PORT=18377 python3 scripts/jit-pairs.py</pre>
 <div class="links"><a href="https://github.com/13RTK/benchview#readme">源码与完整运行命令 ↗</a><a href="https://github.com/13RTK/benchview/tree/main/results/raw">逐轮原始数据 ↗</a></div>
 </dialog>
 <dialog id="dlg"><div class="line"><h2 id="dt"></h2><button class="right eye" onclick="dlg.close()" aria-label="关闭">✕</button></div><div class="list" id="opts"></div><div class="line tools"><button onclick="mark(true)">全选</button><button onclick="mark(false)">全不选</button><button id="hide">隐藏图表</button><button class="primary right" id="apply">应用</button></div></dialog>
@@ -121,14 +133,15 @@ systemDark.addEventListener('change',applyTheme)
 applyTheme()
 $('brand').innerHTML=icon('bars')+'Benchview'
 for(let k of ['save','reset','metrics'])$(k).insertAdjacentHTML('afterbegin',icon(k))
-const names=['吞吐量 QPS','CPU 占用','平均 RSS','峰值 RSS','平均延迟','P50 延迟','P95 延迟','P99 延迟','P99.9 延迟','P99.99 延迟','最大延迟','HTTP 200 请求数','成功率','P90 延迟','最短延迟'], colors=['#116ffa','#00aba1','#8950f7','#ed9406','#df4771'],rn=['第 1 轮','第 2 轮','第 3 轮','中位数'],ord=[0,2,7,1,4,3,5,6,8,9,10,11,12,13,14]
+const names=['吞吐量 QPS','CPU 占用','平均 RSS','峰值 RSS','平均延迟','P50 延迟','P95 延迟','P99 延迟','P99.9 延迟','P99.99 延迟','最大延迟','HTTP 200 请求数','成功率','P90 延迟','最短延迟'], colors=['#116ffa','#00aba1','#8950f7','#ed9406','#df4771','#0c93b2','#eb6343'],rn=['第 1 轮','第 2 轮','第 3 轮','中位数'],ord=[0,2,7,1,4,3,5,6,8,9,10,11,12,13,14]
 const unit=i=>i===0?'req/s':i===11?'次':[1,12].includes(i)?'%':[2,3].includes(i)?'MiB':'ms'
-const defaults=()=>({sort:{},e:1,d:0,r:3,off:[],hidden:[],sets:[[0,2,7,1],[0,4,7,8,1,2,3],[0,2,7,1]]})
+const defaults=()=>({history:false,sort:{},e:1,d:0,r:3,off:[],hidden:[],sets:[[0,2,7,1],[0,4,7,8,1,2,3],[0,2,7,1]]})
 let s=defaults(),csv=[],options=[],editing
 try{s=JSON.parse(localStorage.getItem('bench-v2'))||s}catch{}
 s.sort ??= {}
-const envs=()=>s.e===2?[1,s.d]:[s.e===1?1:s.d], title=(e,k)=>['Bun Compile + Bytecode',e===0?'Java 27':'Java 25','Node.js','GraalVM Native','Go · Iris MVC'][k],short=e=>e===1?'本机':'Docker',flip=(a,k)=>a.includes(k)?a.filter(v=>v!==k):[...a,k]
-function items(i){return [0,1,2,3,4].flatMap(k=>envs().map(e=>({e,k,v:data[e][k]?.[s.r][i],id:[i,e,k].join('-')}))).filter(x=>x.v!=null)}
+const envs=()=>s.e===2?[1,s.d]:[s.e===1?1:s.d], title=(e,k)=>['Bun Compile + Bytecode',e===0?'Java 27':'Java 25','Node.js','GraalVM Native','Go · Iris MVC','Bun Compile + Bytecode · JIT 开','Bun Compile + Bytecode · JIT 关'][k],short=e=>e===1?'本机':'Docker',flip=(a,k)=>a.includes(k)?a.filter(v=>v!==k):[...a,k]
+const stackKeys=()=>s.history?[0,1,2,3,4]:[5,6,1,2,3,4]
+function items(i){return stackKeys().flatMap(k=>envs().map(e=>({e,k,v:data[e][k]?.[s.r][i],id:[i,e,k].join('-')}))).filter(x=>x.v!=null)}
 function fmt(v,i){let n=i===0||i===11?0:unit(i)==='ms'?4:2;return v.toLocaleString('en-US',{maximumFractionDigits:n,minimumFractionDigits:n})}
 function changeSort(i,order){
  s.sort[i]=order
@@ -143,8 +156,8 @@ function chart(i){
  let max=Math.max(...shown.map(x=>x.v),0.001), power=10**Math.floor(Math.log10(max/4)),step=[1,1.25,1.5,2,2.5,3,3.5,4,5,6,7,8,9,10].find(x=>x*power>=max/4)*power
  let cap=step*4,grid=[0,1,2,3,4].map(j=>'<div class="tick" style="left:'+j*25+'%"><span>'+(step*j>=1000000?+(step*j/1000000).toFixed(2)+'M':step*j>=1000?+(step*j/1000).toFixed(2)+'k':+(step*j).toFixed(4))+'</span></div>').join('')
  let rows=shown.map(({e,k,v,id},index)=>{
- let t=title(e,k),l=s.e===2?(k===0?'Bun · JIT':k===3?'GraalVM':k===4?'Go · Iris':t)+'<br>'+short(e):t
- csv.push([short(e),e===0?60:10,rn[s.r],k===4?'Iris MVC':k===0||k===2?'NestJS':'Spring Boot',t,names[i],v,unit(i)])
+ let t=title(e,k),l=s.e===2?(k===5?'Bun · JIT 开':k===6?'Bun · JIT 关':k===0?'Bun · 历史':k===3?'GraalVM':k===4?'Go · Iris':t)+'<br>'+short(e):k===5?'Bun<br>JIT 开':k===6?'Bun<br>JIT 关':t
+ csv.push([short(e),e===0?60:10,rn[s.r],k===4?'Iris MVC':[0,2,5,6].includes(k)?'NestJS':'Spring Boot',t,names[i],v,unit(i)])
  return '<button class="row '+(order==='original'&&index&&shown[index-1].k!==k?'newgroup ':'')+(s.e===2&&e===1?'pc':'')+'" style="--color:'+colors[k]+'" title="'+short(e)+' · '+t+' · '+v+' '+unit(i)+'，点击隐藏" onclick="toggleBar(\''+id+'\')"><span class="name">'+l+'</span><span class="bar" style="width:'+100*v/cap+'%"></span><b>'+fmt(v,i)+'</b></button>'
  }).join('')
  let dir=i===1?'':i===0||i===11||i===12?'↑ 越高越好':'↓ 越低越好'
@@ -158,10 +171,11 @@ function render(){
  $('info').textContent='oha 1.15.0　·　100 并发　·　30 s 测试　·　'+(pc?'10 s 预热，未限制核心数':pair?'本机预热 10 s，Docker 单核':'Linux ARM64')
  $('warm').style.display=pc?'none':'';$('warm').value=s.d
  $('note').textContent=pc?'CPU 每 100% 代表一个逻辑核心。RSS 为服务进程的常驻内存。':pair?'斜纹为本机，实色为 Docker。本机不限核心，Docker 限单核。不同系统、版本和预热时长会影响结果。':s.d?'此组使用 Java 25，未测 GraalVM Native。':''
- $('note').textContent += ' Bun Compile + Bytecode 默认保留运行时 JIT。'
+ $('note').textContent += s.history?' 历史组未单独核验 JIT 状态。':' 默认保留运行时 JIT，关闭后由解释器执行字节码。'
+ $('series').innerHTML=['本次对照','历史数据'].map((name,j)=>'<button aria-pressed="'+(!!s.history===!!j)+'" onclick="s.history='+!!j+';render()">'+name+'</button>').join('')
  $('note').hidden=!$('note').textContent
  for(let [id,key,list] of [['env','e',['Docker 单核','本机 macOS','两者对照']],['rounds','r',rn]])$(id).innerHTML=(key==='r'?[3,0,1,2]:[0,1,2]).map(j=>'<button aria-pressed="'+(s[key]===j)+'" onclick="s.'+key+'='+j+';render()">'+list[j]+'</button>').join('')
- $('stacks').innerHTML=[0,1,2,3,4].filter(k=>envs().some(e=>data[e][k])).map(k=>'<button class="check" style="--color:'+colors[k]+'" aria-pressed="'+!s.off.includes(k)+'" onclick="s.off=flip(s.off,'+k+');render()"><span class="box">'+icon('check')+'</span>'+(pair&&k===1?'Java JVM':title(envs()[0],k))+'</button>').join('')
+ $('stacks').innerHTML=stackKeys().filter(k=>envs().some(e=>data[e][k])).map(k=>'<button class="check" style="--color:'+colors[k]+'" aria-pressed="'+!s.off.includes(k)+'" onclick="s.off=flip(s.off,'+k+');render()"><span class="box">'+icon('check')+'</span>'+(k===5?'Bun · JIT 开':k===6?'Bun · JIT 关':pair&&k===1?'Java JVM':title(envs()[0],k))+'</button>').join('')
  let active=(pc?[0,2,1,3,...ord.filter(j=>![0,2,1,3].includes(j))]:ord).filter(i=>s.sets[s.e].includes(i)&&items(i).length)
  $('charts').innerHTML=!active.length?'<div class="blank">暂无可见指标<button onclick="edit(-1)">选择指标</button></div>':!items(0).some(x=>!s.off.includes(x.k))?'<div class="blank">所有技术栈已隐藏<button onclick="s.off=[];render()">显示所有技术栈</button></div>':active.map(chart).join('')
  $('save').disabled=csv.length===1

@@ -4,6 +4,7 @@ import csv
 import json
 from statistics import median
 from report import read
+from jit_data import jit_rows
 
 root = Path(__file__).resolve().parents[1]
 results = root/'results'
@@ -31,10 +32,19 @@ for env, filename, label in [('docker60','four-single-core.csv','Docker 60s'),
             for i, (x,y) in enumerate(zip(actual,expected)):
                 if y is not None and abs(x-y) > 0.000051:
                     raise ValueError((env, stack, i, x, y))
+    paired = jit_rows(results/'raw',env)
+    for key, mode in [(5,'bunjit'), (6,'bunjitless')]:
+        group[key] = paired[mode]
+        expected = [list(map(float,r[5:])) for r in rows('bun-jit.csv')
+                    if r[0]==('macOS' if env=='mac' else 'Docker')
+                    and r[1]==('60' if env=='docker60' else '10')
+                    and r[3]==('on' if key==5 else 'off')]
+        if expected != group[key]:
+            raise ValueError((env, mode, 'summary mismatch'))
     data.append(group)
 
 template = (root/'site/template.html').read_text()
 out = root/'public/index.html'
 out.parent.mkdir(exist_ok=True)
 out.write_text(template.replace('__DATA__',json.dumps(data)))
-print('Verified 42 runs and generated public/index.html')
+print('Verified 60 runs and generated public/index.html')

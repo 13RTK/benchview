@@ -1,0 +1,92 @@
+Cpus_allowed_list:	2-9
+Name:	server-aot
+Cpus_allowed_list:	1
+WARM
+Summary:
+  Success rate:	100.00%
+  Total:	10004.2303 ms
+  Slowest:	18.6307 ms
+  Fastest:	0.1856 ms
+  Average:	0.8612 ms
+  Requests/sec:	115973.9401
+
+  Total data:	13.28 MiB
+  Size/request:	12 B
+  Size/sec:	1.33 MiB
+
+Response time histogram:
+   0.186 ms [1]       |
+   2.030 ms [1149560] |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+   3.875 ms [5607]    |
+   5.719 ms [4275]    |
+   7.564 ms [502]     |
+   9.408 ms [137]     |
+  11.253 ms [45]      |
+  13.097 ms [65]      |
+  14.942 ms [33]      |
+  16.786 ms [3]       |
+  18.631 ms [2]       |
+
+Response time distribution:
+  10.00% in 0.7185 ms
+  25.00% in 0.7475 ms
+  50.00% in 0.7872 ms
+  75.00% in 0.8550 ms
+  90.00% in 1.0519 ms
+  95.00% in 1.1571 ms
+  99.00% in 1.9563 ms
+  99.90% in 5.0582 ms
+  99.99% in 10.8229 ms
+
+
+Details (average, fastest, slowest):
+  DNS+dialup:	2.0084 ms, 0.0319 ms, 6.1448 ms
+  DNS-lookup:	0.0068 ms, 0.0004 ms, 0.2113 ms
+
+Status code distribution:
+  [200] 1160230 responses
+TEST
+Summary:
+  Success rate:	100.00%
+  Total:	30001.8253 ms
+  Slowest:	41.1137 ms
+  Fastest:	0.1498 ms
+  Average:	0.8006 ms
+  Requests/sec:	124790.3407
+
+  Total data:	42.85 MiB
+  Size/request:	12 B
+  Size/sec:	1.43 MiB
+
+Response time histogram:
+   0.150 ms [1]       |
+   4.246 ms [3743333] |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+   8.343 ms [385]     |
+  12.439 ms [83]      |
+  16.535 ms [22]      |
+  20.632 ms [0]       |
+  24.728 ms [15]      |
+  28.825 ms [5]       |
+  32.921 ms [44]      |
+  37.017 ms [22]      |
+  41.114 ms [28]      |
+
+Response time distribution:
+  10.00% in 0.6855 ms
+  25.00% in 0.7103 ms
+  50.00% in 0.7505 ms
+  75.00% in 0.8225 ms
+  90.00% in 0.9785 ms
+  95.00% in 1.0829 ms
+  99.00% in 1.4429 ms
+  99.90% in 2.4500 ms
+  99.99% in 4.7678 ms
+
+
+Details (average, fastest, slowest):
+  DNS+dialup:	6.2842 ms, 0.0539 ms, 18.3797 ms
+  DNS-lookup:	0.0078 ms, 0.0005 ms, 0.2935 ms
+
+Status code distribution:
+  [200] 3743938 responses
+VERIFIED

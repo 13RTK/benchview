@@ -4,21 +4,43 @@
 
 [打开交互图表](https://benchview-54jw.netlify.app/) · [逐轮数据](results/) · [Docker 运行脚本](scripts/docker.sh) · [本机运行脚本](scripts/mac.py)
 
-同一个 `GET /`，五种运行方式。三个项目都返回 HTTP 200 和 12 字节的 `Hello World!`，不含换行、数据库、鉴权或外部网络请求。这里比较简单 HTTP 路径的吞吐、延迟和服务进程资源消耗。
+同一个 `GET /`，包括 Bun 运行时 JIT 开关对照的六种运行方式。三个项目都返回 HTTP 200 和 12 字节的 `Hello World!`，不含换行、数据库、鉴权或外部网络请求。这里比较简单 HTTP 路径的吞吐、延迟和服务进程资源消耗。
 
 | 项目 | 请求路径与运行方式 | macOS ARM64 | Docker 10 秒 | Docker 60 秒 |
 | --- | --- | --- | --- | --- |
 | [NestJS](nestjs/src) | 12.7.6 + Express 5.3.0，Controller 调用 Service | Node.js 26.12.1 | 同左 | 同左 |
-| [NestJS](nestjs/src) | 同一份编译后的 JS，Bun Compile + Bytecode | 既有 server-aot | Bun 1.5.0 | Bun 1.5.0 |
+| [NestJS](nestjs/src) | 同一份编译后的 JS，Bun Compile + Bytecode | Bun 1.5.0（本次对照） | Bun 1.5.0 | Bun 1.5.0 |
 | [Spring Boot](springboot/src/main/java/com/example/springbootdemo) | 4.2.1 + MVC + Tomcat 11.0.30，控制器直接返回字符串 | Zulu 25.0.4.1 | Zulu 25.0.4.1 | Zulu 27.0.1.1 |
 | [Spring Boot](springboot/pom.xml) | 同一控制器，GraalVM CE Native Image，Serial GC | 25.0.2 | 未测 | 25.0.2 |
 | [Iris MVC](iris/main.go) | Go 1.26.5 + Iris 12.2.12，框架注入 GreetingService | darwin/arm64 | linux/arm64 | linux/arm64 |
 
 **Bun Compile + Bytecode** 将 JavaScriptCore 字节码打包为独立可执行文件，默认仍保留运行时 JIT 编译。本机历史数据使用已有可执行文件，未核实其构建参数和内嵌版本。下文提供经验证的重建方式。本机及 Docker 的五组数据来自不同批次，不能把差距完全归因于语言或编译方式。
 
+## Bun Compile + Bytecode · 运行时 JIT 开关对照
+
+网页默认展示新对照组，选择「历史数据」可查看此前的记录。每个平台的开关两组使用同一份可执行文件。关闭 JavaScriptCore JIT 后，应用字节码由解释器执行，和 GraalVM Native Image 在构建期生成应用机器码的方式不同。
+
+两组分别设置 `BUN_JSC_useJIT=true` 和 `BUN_JSC_useJIT=false`，并同时设置 `BUN_JSC_dumpOptions=2`。逐轮检查启动输出中的 `useJIT`、`useBaselineJIT`、`useDFGJIT`、`useFTLJIT` 和 `useRegExpJIT`。每轮选项摘录与可执行文件 SHA-256 见[原始记录](results/raw/)下的 `.flags` 文件。引擎参数在 Bun 1.5.0 上验证过，切换版本须重新核对。
+
+每轮按本机、Docker 预热 60 秒、Docker 预热 10 秒的顺序测试。同环境下两组连续执行，第二轮反转开关顺序。Docker 60 秒组的第一和第三轮先关后开，其他环境先开后关。各组均为 100 并发，正式测 30 秒。原始 42 轮成绩保留，另附 [18 轮对照数据](results/bun-jit.csv)。
+
+本次对照的 18 轮全部从头重跑。本机使用端口 18377（通过 `BENCH_PORT` 指定），Docker 使用隔离网络中的端口 3000。不同批次的后台负载可能变化，建议同时查看同轮对照和三轮中位数。
+
+按下文准备工具链后，在仓库根目录执行。Linux 构建脚本也会准备其他运行时。
+
+```sh
+bash scripts/build-mac.sh nest
+bash scripts/build-mac.sh java25
+bash scripts/build-mac.sh java27
+bash scripts/build-linux.sh
+BENCH_PORT=18377 python3 scripts/jit-pairs.py
+```
+
+如只跑一个环境，在最后一条命令后追加 `mac`、`docker60` 或 `docker10`。脚本复用 `.run/jit/` 已完成的测量，重新测试前请移走该目录。全量执行会生成 `.run/bun-jit.csv`。单独复测也可以给 `scripts/mac.py` 和 `scripts/docker.sh` 传入 `bunjit` 或 `bunjitless`。为保持命令兼容，沿用可执行文件名 `server-aot`。
+
 ## 核对已发布数据
 
-只需 Python 3.10+。从仓库根目录运行以下命令，会从 [原始记录](results/raw) 重新计算 42 轮数据，校验汇总 CSV 并生成可离线打开的单文件网页。已提交的 [public/index.html](public/index.html) 可直接打开。
+只需 Python 3.10+。从仓库根目录运行以下命令，会从 [原始记录](results/raw) 重新计算 60 轮数据，校验汇总 CSV 并生成可离线打开的单文件网页。已提交的 [public/index.html](public/index.html) 可直接打开。
 
 ```sh
 git clone https://github.com/13RTK/benchview.git

@@ -1,0 +1,92 @@
+Cpus_allowed_list:	2-9
+Name:	server-aot
+Cpus_allowed_list:	1
+WARM
+Summary:
+  Success rate:	100.00%
+  Total:	60008.8897 ms
+  Slowest:	32.2387 ms
+  Fastest:	2.7674 ms
+  Average:	8.4567 ms
+  Requests/sec:	11822.2151
+
+  Total data:	8.12 MiB
+  Size/request:	12 B
+  Size/sec:	138.54 KiB
+
+Response time histogram:
+   2.767 ms [1]      |
+   5.715 ms [29]     |
+   8.662 ms [380009] |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+  11.609 ms [327294] |■■■■■■■■■■■■■■■■■■■■■■■■■■■
+  14.556 ms [1387]   |
+  17.503 ms [563]    |
+  20.450 ms [124]    |
+  23.397 ms [30]     |
+  26.344 ms [0]      |
+  29.292 ms [0]      |
+  32.239 ms [1]      |
+
+Response time distribution:
+  10.00% in 7.1774 ms
+  25.00% in 7.4063 ms
+  50.00% in 8.4425 ms
+  75.00% in 9.1865 ms
+  90.00% in 9.8455 ms
+  95.00% in 10.0613 ms
+  99.00% in 10.9756 ms
+  99.90% in 14.5839 ms
+  99.99% in 18.4420 ms
+
+
+Details (average, fastest, slowest):
+  DNS+dialup:	5.3649 ms, 0.0360 ms, 14.7278 ms
+  DNS-lookup:	0.0083 ms, 0.0004 ms, 0.1416 ms
+
+Status code distribution:
+  [200] 709438 responses
+TEST
+Summary:
+  Success rate:	100.00%
+  Total:	30009.0666 ms
+  Slowest:	24.4470 ms
+  Fastest:	0.7923 ms
+  Average:	8.3851 ms
+  Requests/sec:	11921.4638
+
+  Total data:	4.09 MiB
+  Size/request:	12 B
+  Size/sec:	139.70 KiB
+
+Response time histogram:
+   0.792 ms [1]      |
+   3.158 ms [60]     |
+   5.523 ms [115]    |
+   7.889 ms [129712] |■■■■■■■■■■■■■■■■■■
+  10.254 ms [226210] |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+  12.620 ms [1550]   |
+  14.985 ms [64]     |
+  17.351 ms [19]     |
+  19.716 ms [12]     |
+  22.082 ms [2]      |
+  24.447 ms [7]      |
+
+Response time distribution:
+  10.00% in 7.1917 ms
+  25.00% in 7.4469 ms
+  50.00% in 8.5222 ms
+  75.00% in 9.1101 ms
+  90.00% in 9.4805 ms
+  95.00% in 9.7280 ms
+  99.00% in 10.0557 ms
+  99.90% in 10.8000 ms
+  99.99% in 15.4292 ms
+
+
+Details (average, fastest, slowest):
+  DNS+dialup:	4.1006 ms, 0.0292 ms, 13.9368 ms
+  DNS-lookup:	0.0178 ms, 0.0004 ms, 0.3773 ms
+
+Status code distribution:
+  [200] 357752 responses
+VERIFIED

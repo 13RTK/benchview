@@ -4,7 +4,7 @@
 
 [Interactive dashboard](https://benchview-54jw.netlify.app/) · [Results](results/) · [Docker runner](scripts/docker.sh) · [macOS runner](scripts/mac.py)
 
-Benchview compares throughput, latency, CPU usage, and resident memory across five ways to run three HTTP services. Each handles `GET /` with HTTP 200 and the same 12-byte body, `Hello World!`, with no trailing newline. The endpoint performs no authentication, database queries, or outbound network calls.
+Benchview compares throughput, latency, CPU usage, and resident memory across three HTTP services, including paired Bun runs with runtime JIT enabled and disabled. Each handles `GET /` with HTTP 200 and the same 12-byte body, `Hello World!`, with no trailing newline. The endpoint performs no authentication, database queries, or outbound network calls.
 
 ## Stacks and versions
 
@@ -13,16 +13,38 @@ The times in the column headers are warm-up durations. Each measured run lasts 3
 | Project | Request path and runtime | macOS ARM64 · 10 s | Docker · 10 s | Docker · 60 s |
 | --- | --- | --- | --- | --- |
 | [NestJS](nestjs/src) | NestJS 12.7.6 with Express 5.3.0, controller calls a service | Node.js 26.12.1 | Node.js 26.12.1 | Node.js 26.12.1 |
-| [NestJS](nestjs/src) | Same compiled JS, Bun Compile + Bytecode | Existing `server-aot` | Bun 1.5.0 | Bun 1.5.0 |
+| [NestJS](nestjs/src) | Same compiled JS, Bun Compile + Bytecode | Bun 1.5.0 (paired runs) | Bun 1.5.0 | Bun 1.5.0 |
 | [Spring Boot](springboot/src/main/java/com/example/springbootdemo) | Spring Boot 4.2.1, Spring MVC, Tomcat 11.0.30, controller returns a string directly | Zulu 25.0.4.1 | Zulu 25.0.4.1 | Zulu 27.0.1.1 |
 | [Spring Boot](springboot/pom.xml) | Same controller, GraalVM CE Native Image with Serial GC | 25.0.2 | Untested | 25.0.2 |
 | [Iris MVC](iris/main.go) | Go 1.26.5 with Iris 12.2.12, framework injects `GreetingService` | darwin/arm64 | linux/arm64 | linux/arm64 |
 
 **Bun Compile + Bytecode** packages JavaScriptCore bytecode in a standalone executable. Runtime JIT compilation remains enabled by default. The original macOS runs used an existing executable whose build flags and embedded Bun version were unverified. The build instructions below provide a tested way to rebuild it.
 
+## Bun Compile + Bytecode · JIT on and off
+
+The dashboard opens on the new paired measurements. Select **历史数据** to see the original results. Both modes use the same executable on each platform. Disabling JavaScriptCore’s JIT leaves the JavaScript bytecode running in the interpreter. This does not turn the application into a native machine-code build like GraalVM Native Image.
+
+The runner sets `BUN_JSC_useJIT=true` or `false`. It also sets `BUN_JSC_dumpOptions=2` in both modes and checks the startup values of `useJIT`, `useBaselineJIT`, `useDFGJIT`, `useFTLJIT` and `useRegExpJIT`. The [raw results](results/raw/) include the selected options and executable SHA-256 for each trial in the `.flags` files. These engine options were verified with Bun 1.5.0. Recheck them on other versions.
+
+Each of three passes covers macOS, Docker with a 60-second warm-up, and Docker with a 10-second warm-up, in that order. Both modes run back to back in each environment. The order reverses on pass two. The Docker 60-second group starts with JIT disabled on passes one and three. Each timed run lasts 30 seconds with 100 connections. The previous 42 runs are unchanged. The 18 additional trials are in [bun-jit.csv](results/bun-jit.csv).
+
+All 18 paired trials were rerun from scratch. The macOS pairs used port 18377 (set via `BENCH_PORT`). Docker used port 3000 inside the isolated network namespace. Host load may vary between batches. Compare modes within pairs as well as across medians.
+
+After installing the prerequisites below, run the following from the repository root. The Linux build script also prepares the other runtimes.
+
+```sh
+bash scripts/build-mac.sh nest
+bash scripts/build-mac.sh java25
+bash scripts/build-mac.sh java27
+bash scripts/build-linux.sh
+BENCH_PORT=18377 python3 scripts/jit-pairs.py
+```
+
+To run only one environment, append `mac`, `docker60`, or `docker10` to the last command. The script resumes completed trials in `.run/jit/`. Move that directory aside for a fresh series. A full run writes `.run/bun-jit.csv`. The runner names `bunjit` and `bunjitless` also work individually in `scripts/mac.py` and `scripts/docker.sh`. The executable filename `server-aot` is retained for compatibility.
+
 ## Verify the published results
 
-Python 3.10+ is the only requirement for this step. The verification script recalculates all 42 runs from the [raw measurements](results/raw), checks the summary CSVs, and builds a standalone HTML dashboard. You can also open the checked-in [public/index.html](public/index.html) offline.
+Python 3.10+ is the only requirement for this step. The verification script recalculates all 60 runs from the [raw measurements](results/raw), checks the summary CSVs, and builds a standalone HTML dashboard. You can also open the checked-in [public/index.html](public/index.html) offline.
 
 ```sh
 git clone https://github.com/13RTK/benchview.git

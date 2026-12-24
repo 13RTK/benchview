@@ -1,0 +1,6 @@
+sha256=c4d48100e446c265147581402147defeff62ba3a09d5783a8ea191bde6d0181c
+useJIT=true
+useBaselineJIT=true
+useDFGJIT=true
+useFTLJIT=true
+useRegExpJIT=true

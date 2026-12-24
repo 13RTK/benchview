@@ -1,0 +1,6 @@
+sha256=f989b91ceab374247e728d4f2dc57f404ad6365eb0f175944b5844bf2f2dd268
+useJIT=false
+useBaselineJIT=false
+useDFGJIT=false
+useFTLJIT=false
+useRegExpJIT=false

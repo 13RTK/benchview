@@ -15,6 +15,8 @@ build = root / '.run/mac'
 command = {
     'node': ['node', 'nestjs/dist/main.js'],
     'bun': [build / 'server-aot'],
+    'bunjit': [build / 'server-aot'],
+    'bunjitless': [build / 'server-aot'],
     'native': [build / 'springboot-demo', '--server.port=3000', '--server.address=127.0.0.1'],
     'iris': [build / 'iris-go']
 }
@@ -26,12 +28,13 @@ if stack == 'java':
                        '--server.port=3000', '--server.address=127.0.0.1']
 folder = Path(tempfile.mkdtemp(prefix='mac-'+stack+'-', dir=root/'.run'))
 print(folder, flush=True)
-url = 'http://127.0.0.1:3000/'
+port = str(int(os.environ.get('BENCH_PORT', '3000'))) if stack in ('bunjit','bunjitless') else '3000'
+url = f'http://127.0.0.1:{port}/'
 smoke = os.getenv('SMOKE') == '1'
 
 
 def listeners():
-    return sp.run(['lsof', '-nP', '-iTCP:3000', '-sTCP:LISTEN', '-t'],
+    return sp.run(['lsof', '-nP', f'-iTCP:{port}', '-sTCP:LISTEN', '-t'],
                   capture_output=True, text=True).stdout.strip()
 
 
@@ -41,13 +44,16 @@ def sample(pid):
     return time.monotonic(), seconds, int(rss)/1024
 
 
+env = dict(os.environ, PORT=port)
+if stack in ('bunjit', 'bunjitless'):
+    env.update(BUN_JSC_useJIT='true' if stack == 'bunjit' else 'false', BUN_JSC_dumpOptions='2')
 rounds = 1 if smoke else int(os.getenv('ROUNDS', '3'))
 for i in range(1, rounds+1):
     prefix = folder / (stack+str(i))
     if listeners():
-        raise RuntimeError('Port 3000 is in use')
+        raise RuntimeError(f'Port {port} is in use')
     with prefix.with_suffix('.log').open('w') as log:
-        p = sp.Popen(command[stack], stdout=log, stderr=sp.STDOUT, env=dict(os.environ, PORT='3000'))
+        p = sp.Popen(command[stack], stdout=log, stderr=sp.STDOUT, env=env)
         try:
             for _ in range(120):
                 if p.poll() is not None:

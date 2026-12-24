@@ -3,10 +3,16 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 app="$PWD/.run/linux"
 img=debian:bookworm-slim
-stack=${1:?node|bun|java|native|iris}
+stack=${1:?node|bun|bunjit|bunjitless|java|native|iris}
 warm=${2:-60}
 case "$warm" in 10|60) ;; *) exit 2;; esac
+runtime=(-e LD_LIBRARY_PATH=/app/lib/usr/lib/aarch64-linux-gnu)
 case "$stack" in
+  bunjit|bunjitless)
+    enabled=true
+    if [[ "$stack" == bunjitless ]]; then enabled=false; fi
+    runtime+=(-e "BUN_JSC_useJIT=$enabled" -e BUN_JSC_dumpOptions=2)
+    set -- ./server-aot ;;
   node) set -- ./node dist/main.js ;;
   bun) set -- ./server-aot ;;
   java) if [[ $warm == 60 ]]; then
@@ -30,7 +36,7 @@ cleanup(){
 for ((i=1;i<=rounds;i++)); do
   prefix="$out/$stack$i"
   id=$(docker run -d --network none --cpuset-cpus=1 -v "$app:/app:ro" -w /app \
-    -e LD_LIBRARY_PATH=/app/lib/usr/lib/aarch64-linux-gnu "$img" "$@")
+    "${runtime[@]}" "$img" "$@")
   trap cleanup EXIT
   docker run --rm --network "container:$id" --pid "container:$id" --cpuset-cpus=2-9 \
     -v "$app:/app:ro" -w /app "$img" bash -c "$(cat scripts/load.sh)" load.sh "$warm" "$duration" \
