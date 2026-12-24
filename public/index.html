@@ -64,6 +64,9 @@ section h2{flex-wrap:wrap}
 @media(max-width:840px){header .line{flex-wrap:wrap;height:auto;padding-top:10px}nav.line{order:5;width:100%;padding:0;justify-content:space-around}nav button{height:44px;flex:1}#theme{width:36px;height:36px}}
 @media(max-width:760px){#theme{margin-left:auto}}
 @media(max-width:435px){header .line .action{font-size:0;gap:0;width:36px;height:36px}.brand{font-size:20px}}
+#stacks .check{white-space:normal;line-height:1.3}
+@media(min-width:761px){.name{font-size:13px}.plot:not(.pair) .row{min-height:46px}}
+@media(max-width:760px){.plot:not(.pair) .row{min-height:51px}.name{font-size:11px}}
 </style>
 <header><div class="wrap line"><div class="brand" id="brand"></div><nav class="line" id="env"></nav><button class="right" id="docs" onclick="$('method').showModal();$('method').scrollTop=0">测试方法</button><button id="theme" aria-label="切换明暗模式">
 <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>
@@ -78,7 +81,7 @@ section h2{flex-wrap:wrap}
 <p>三个项目、五种运行方式，共 42 轮正式测试。每个服务只运行一个进程，对同一个 GET / 请求返回 HTTP 200 和 12 字节的 Hello World!。</p>
 <h3>技术栈</h3>
 <div class="spec">
-<a href="https://github.com/13RTK/benchview/tree/main/nestjs">NestJS ↗</a><span>NestJS 12.7.6 · Express 5.3.0<br>Node.js 26.12.1 或 Bun 独立可执行文件。Docker 使用 Bun 1.5.0 Compile + Bytecode。本机使用既有文件，内嵌版本未核实。</span>
+<a href="https://github.com/13RTK/benchview/tree/main/nestjs">NestJS ↗</a><span>NestJS 12.7.6 · Express 5.3.0<br>Node.js 26.12.1 或 Bun 独立可执行文件。Bun Compile + Bytecode 在构建时生成字节码，默认仍保留 JavaScriptCore 运行时 JIT。Docker 使用 Bun 1.5.0。本机使用既有文件，内嵌版本未核实。</span>
 <a href="https://github.com/13RTK/benchview/tree/main/springboot">Spring Boot ↗</a><span>Spring Boot 4.2.1 · Web MVC · Tomcat 11.0.30<br>Zulu JVM 25.0.4.1 或 27.0.1.1。Native Image 使用 GraalVM CE 25.0.2 和 Serial GC。</span>
 <a href="https://github.com/13RTK/benchview/tree/main/iris">Iris MVC ↗</a><span>Go 1.26.5 · Iris MVC 12.2.12<br>Iris 和 NestJS 的控制器调用注入的服务，Spring MVC 控制器直接返回字符串。</span>
 </div>
@@ -124,7 +127,7 @@ const defaults=()=>({sort:{},e:1,d:0,r:3,off:[],hidden:[],sets:[[0,2,7,1],[0,4,7
 let s=defaults(),csv=[],options=[],editing
 try{s=JSON.parse(localStorage.getItem('bench-v2'))||s}catch{}
 s.sort ??= {}
-const envs=()=>s.e===2?[1,s.d]:[s.e===1?1:s.d], title=(e,k)=>['Bun AOT',e===0?'Java 27':'Java 25','Node.js','GraalVM Native','Go · Iris MVC'][k],short=e=>e===1?'本机':'Docker',flip=(a,k)=>a.includes(k)?a.filter(v=>v!==k):[...a,k]
+const envs=()=>s.e===2?[1,s.d]:[s.e===1?1:s.d], title=(e,k)=>['Bun Compile + Bytecode',e===0?'Java 27':'Java 25','Node.js','GraalVM Native','Go · Iris MVC'][k],short=e=>e===1?'本机':'Docker',flip=(a,k)=>a.includes(k)?a.filter(v=>v!==k):[...a,k]
 function items(i){return [0,1,2,3,4].flatMap(k=>envs().map(e=>({e,k,v:data[e][k]?.[s.r][i],id:[i,e,k].join('-')}))).filter(x=>x.v!=null)}
 function fmt(v,i){let n=i===0||i===11?0:unit(i)==='ms'?4:2;return v.toLocaleString('en-US',{maximumFractionDigits:n,minimumFractionDigits:n})}
 function changeSort(i,order){
@@ -140,7 +143,7 @@ function chart(i){
  let max=Math.max(...shown.map(x=>x.v),0.001), power=10**Math.floor(Math.log10(max/4)),step=[1,1.25,1.5,2,2.5,3,3.5,4,5,6,7,8,9,10].find(x=>x*power>=max/4)*power
  let cap=step*4,grid=[0,1,2,3,4].map(j=>'<div class="tick" style="left:'+j*25+'%"><span>'+(step*j>=1000000?+(step*j/1000000).toFixed(2)+'M':step*j>=1000?+(step*j/1000).toFixed(2)+'k':+(step*j).toFixed(4))+'</span></div>').join('')
  let rows=shown.map(({e,k,v,id},index)=>{
- let t=title(e,k),l=s.e===2?(k===3?'GraalVM':k===4?'Go · Iris':t)+'<br>'+short(e):t
+ let t=title(e,k),l=s.e===2?(k===0?'Bun · JIT':k===3?'GraalVM':k===4?'Go · Iris':t)+'<br>'+short(e):t
  csv.push([short(e),e===0?60:10,rn[s.r],k===4?'Iris MVC':k===0||k===2?'NestJS':'Spring Boot',t,names[i],v,unit(i)])
  return '<button class="row '+(order==='original'&&index&&shown[index-1].k!==k?'newgroup ':'')+(s.e===2&&e===1?'pc':'')+'" style="--color:'+colors[k]+'" title="'+short(e)+' · '+t+' · '+v+' '+unit(i)+'，点击隐藏" onclick="toggleBar(\''+id+'\')"><span class="name">'+l+'</span><span class="bar" style="width:'+100*v/cap+'%"></span><b>'+fmt(v,i)+'</b></button>'
  }).join('')
@@ -155,6 +158,7 @@ function render(){
  $('info').textContent='oha 1.15.0　·　100 并发　·　30 s 测试　·　'+(pc?'10 s 预热，未限制核心数':pair?'本机预热 10 s，Docker 单核':'Linux ARM64')
  $('warm').style.display=pc?'none':'';$('warm').value=s.d
  $('note').textContent=pc?'CPU 每 100% 代表一个逻辑核心。RSS 为服务进程的常驻内存。':pair?'斜纹为本机，实色为 Docker。本机不限核心，Docker 限单核。不同系统、版本和预热时长会影响结果。':s.d?'此组使用 Java 25，未测 GraalVM Native。':''
+ $('note').textContent += ' Bun Compile + Bytecode 默认保留运行时 JIT。'
  $('note').hidden=!$('note').textContent
  for(let [id,key,list] of [['env','e',['Docker 单核','本机 macOS','两者对照']],['rounds','r',rn]])$(id).innerHTML=(key==='r'?[3,0,1,2]:[0,1,2]).map(j=>'<button aria-pressed="'+(s[key]===j)+'" onclick="s.'+key+'='+j+';render()">'+list[j]+'</button>').join('')
  $('stacks').innerHTML=[0,1,2,3,4].filter(k=>envs().some(e=>data[e][k])).map(k=>'<button class="check" style="--color:'+colors[k]+'" aria-pressed="'+!s.off.includes(k)+'" onclick="s.off=flip(s.off,'+k+');render()"><span class="box">'+icon('check')+'</span>'+(pair&&k===1?'Java JVM':title(envs()[0],k))+'</button>').join('')

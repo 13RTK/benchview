@@ -9,12 +9,12 @@
 | 项目 | 请求路径与运行方式 | macOS ARM64 | Docker 10 秒 | Docker 60 秒 |
 | --- | --- | --- | --- | --- |
 | [NestJS](nestjs/src) | 12.7.6 + Express 5.3.0，Controller 调用 Service | Node.js 26.12.1 | 同左 | 同左 |
-| [NestJS](nestjs/src) | 同一份编译后的 JS，Bun 独立可执行文件 | 既有 server-aot | Bun 1.5.0 | Bun 1.5.0 |
+| [NestJS](nestjs/src) | 同一份编译后的 JS，Bun Compile + Bytecode | 既有 server-aot | Bun 1.5.0 | Bun 1.5.0 |
 | [Spring Boot](springboot/src/main/java/com/example/springbootdemo) | 4.2.1 + MVC + Tomcat 11.0.30，控制器直接返回字符串 | Zulu 25.0.4.1 | Zulu 25.0.4.1 | Zulu 27.0.1.1 |
 | [Spring Boot](springboot/pom.xml) | 同一控制器，GraalVM CE Native Image，Serial GC | 25.0.2 | 未测 | 25.0.2 |
 | [Iris MVC](iris/main.go) | Go 1.26.5 + Iris 12.2.12，框架注入 GreetingService | darwin/arm64 | linux/arm64 | linux/arm64 |
 
-图表沿用 Bun AOT 名称。Linux 构建使用 Bun Compile + Bytecode，保留运行时 JIT。本机历史数据使用已有可执行文件，未核实其构建参数和内嵌版本。下文提供经验证的重建方式。本机及 Docker 的五组数据来自不同批次，不能把差距完全归因于语言或编译方式。
+**Bun Compile + Bytecode** 将 JavaScriptCore 字节码打包为独立可执行文件，默认仍保留运行时 JIT 编译。本机历史数据使用已有可执行文件，未核实其构建参数和内嵌版本。下文提供经验证的重建方式。本机及 Docker 的五组数据来自不同批次，不能把差距完全归因于语言或编译方式。
 
 ## 核对已发布数据
 

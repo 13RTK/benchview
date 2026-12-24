@@ -13,12 +13,12 @@ The times in the column headers are warm-up durations. Each measured run lasts 3
 | Project | Request path and runtime | macOS ARM64 · 10 s | Docker · 10 s | Docker · 60 s |
 | --- | --- | --- | --- | --- |
 | [NestJS](nestjs/src) | NestJS 12.7.6 with Express 5.3.0, controller calls a service | Node.js 26.12.1 | Node.js 26.12.1 | Node.js 26.12.1 |
-| [NestJS](nestjs/src) | Same compiled JS, packaged as a standalone Bun executable | Existing `server-aot` | Bun 1.5.0 | Bun 1.5.0 |
+| [NestJS](nestjs/src) | Same compiled JS, Bun Compile + Bytecode | Existing `server-aot` | Bun 1.5.0 | Bun 1.5.0 |
 | [Spring Boot](springboot/src/main/java/com/example/springbootdemo) | Spring Boot 4.2.1, Spring MVC, Tomcat 11.0.30, controller returns a string directly | Zulu 25.0.4.1 | Zulu 25.0.4.1 | Zulu 27.0.1.1 |
 | [Spring Boot](springboot/pom.xml) | Same controller, GraalVM CE Native Image with Serial GC | 25.0.2 | Untested | 25.0.2 |
 | [Iris MVC](iris/main.go) | Go 1.26.5 with Iris 12.2.12, framework injects `GreetingService` | darwin/arm64 | linux/arm64 | linux/arm64 |
 
-The dashboard labels the standalone Bun executable **Bun AOT**. The Linux build uses Bun Compile with bytecode and retains runtime JIT compilation. The original macOS runs used an existing executable whose build flags and embedded Bun version were unverified. The build instructions below provide a tested way to rebuild it.
+**Bun Compile + Bytecode** packages JavaScriptCore bytecode in a standalone executable. Runtime JIT compilation remains enabled by default. The original macOS runs used an existing executable whose build flags and embedded Bun version were unverified. The build instructions below provide a tested way to rebuild it.
 
 ## Verify the published results
 
